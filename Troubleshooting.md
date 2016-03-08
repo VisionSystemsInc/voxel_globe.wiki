@@ -3,5 +3,5 @@
 
 
 - I'm switching between `setup.bsh` and `unsetup.bsh` and now I get `FATAL:  could not open shared memory segment "/PostgreSQL.1804289383": Permission denied`
-- There's a stray pipe left behind, check in `/dev/shm`. Nope that didn't work. Reboot? Yep. It shows up in `/proc/sysvipc/shm`, key `{POSTGRESPORT}001` Try [this](http://stackoverflow.com/questions/2143404/delete-all-shared-memory-and-semaphores-on-linux) next time
+    - There's a stray pipe left behind, check in `/dev/shm`. Nope that didn't work. Reboot? Yep. It shows up in `/proc/sysvipc/shm`, key `{POSTGRESPORT}001` Try [this](http://stackoverflow.com/questions/2143404/delete-all-shared-memory-and-semaphores-on-linux) next time
 
