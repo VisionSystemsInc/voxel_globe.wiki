@@ -14,7 +14,7 @@ On Linux, you need to open `/etc/hosts` (for example, `sudo vi /etc/hosts`)
 
 ## Mac ##
 
-On Mac, you need to open `/private/etc/hosts` (Unverified)
+On Mac, you need to open `/private/etc/hosts` (for example, `sudo vi /private/etc/hosts`)
 
 ## Add an entry ##
 
