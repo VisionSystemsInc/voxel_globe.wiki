@@ -1,4 +1,4 @@
-# Debugging (Developer) #
+# Debugging #
 
 There are many moving pieces in Voxel Globe to debug, such as 
 
