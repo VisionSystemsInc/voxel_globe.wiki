@@ -73,8 +73,13 @@ It is possible to run a task in a python session, using the `apply` function to 
 #### Example
 
 ```
+#Normally handled by celery-django
 import django
 django.setup()
+
+#Normally run by celery.py
+import boxm2_register
+boxm2_register.smart_register = True
 
 #Create a service object for the database
 import voxel_globe.meta.models as models
