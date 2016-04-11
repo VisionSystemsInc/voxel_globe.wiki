@@ -1,0 +1,65 @@
+# Debugging (Developer) #
+
+There are many moving pieces in Voxel Globe to debug, such as 
+
+- The client 
+- The web server
+- The Job Queue (known as Rabbit MQ)
+- The database
+- Each individual processing job
+- And more...
+
+How to get a debugging into each stage will be covered in the following sections
+
+## Debugging Javascript on the Client ##
+
+See firebug/firefox build in Development tools. Sometimes using Chrome is also useful
+
+## Debugging CSS on the client ##
+
+*TODO*
+
+## Debugging the webserver ##
+
+*TODO* - `VIP_DJANGO_DEBUG`, `VIP_DJANGO_TEMPLATE_DEBUG`, `VIP_HTTPD_DEBUG_INDEXES`
+
+## Debugging the job queue ##
+
+*TODO* - Flower, rabbitmq http interface, and basic CLI commands, and maybe python amqp tricks?
+
+## Debugging the database ##
+
+*TODO* - Django admin portal and `pgadmin3`
+
+## Debugging celery tasks ##
+
+Debugging a celery task can be hard at first. Some tools have been included to ease this process.
+
+
+### vsi.tools.vdb
+
+Some VSI Debugging (vdb) tools have been written to get a debugger into the actual processing task. The typical debugging approach won't work for a number of reasons
+
+1. You can not attach a debugging to a python process and wait, as celery tasks will start up new python instances on demand. It's fairly difficult to attach to an already running python session too.
+2. `pdb.set_trace()` is only useful when you have direct stdin/stdout access. A celery task is buried deep in the celery worker daemon and is piped to log files
+3. Calling tasks synchronously (celery.task.apply) becomes the only way left to call a task, and involves duplicating what voxel globe already does for you each time.
+
+Two different debuggers are wrapped in vsi.tools.vdb to give you debugging access to a python program over the network.
+
+1. `rpdb` - The [rpdb](https://pypi.python.org/pypi/rpdb/) library is wrapped in `vsi.tools.vdb_rpdb` to give your telnet access to the original `pdb` library. The default is to server on port 4444. It's a bit crude, but works for simple debugging
+2. `rpdb2` - The [rpdb2](http://winpdb.org/) library is wrapped in `vsi.tools.vdb_rpdb2` to give you network access to a debugger simliar to pdb, but is actually running in pythons built in profiler instead. This has some speed benefits and can also handle multiple threads and can follow (one process only, but you get to pick with process) multi process forking. You can debug the program using either the `rpdb2` command line tool or the `winpdb` GUI tool.
+
+#### Example
+
+```
+import vsi.tools.vdb_rpdb2 as vdb
+vdb.set_trace(_rpdb2_pwd="synsepalum dulcificum")
+```
+
+Start up `winpdb`, using the same password, and attach to your program where the `set_trace` left off.
+
+---
+
+Sometime `set_trace` isn't convenient. Another useful trick is `vsi.tools.vdb_rpdb.dbstop_if_error`/`vsi.tools.vdb_rpdb2.dbstop_if_error` which will automatically attach a post mortem debugger after an uncaught python exception. This is useful for only entering the debugger (albeit after the program has crashed and can no longer be recovered).
+
+Celery has an `on_failure` method that is called when ANY celery task raises an uncaught exception. To automatically trigger a `rpdb` post mortem debugger on failure, set the environment variable `VIP_CELERY_DBSTOP_IF_ERROR` to `1`. This is typically set in the `local_vip.env` file. Setting to `1` will start a pm debugger on any task, without having to change any code. This is good for when you aren't expecting any crashes, but are ready to debug them. You shouldn't leave this on all the time, as failed tasks will pile up waiting to be debugged and never end.
