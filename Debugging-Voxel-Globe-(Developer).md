@@ -60,6 +60,30 @@ Start up `winpdb`, using the same password, and attach to your program where the
 
 ---
 
+To automatically break on the start of a task, set the environment variable `VIP_CELERY_DBSTOP_ON_START` to a regular expression for the task name (`.*` for all tasks). 
+
 Sometime `set_trace` isn't convenient. Another useful trick is `vsi.tools.vdb_rpdb.dbstop_if_error`/`vsi.tools.vdb_rpdb2.dbstop_if_error` which will automatically attach a post mortem debugger after an uncaught python exception. This is useful for only entering the debugger for failed tasks (albeit after the program has crashed and can no longer be recovered).
 
 Celery has an `on_failure` method that is called when ANY celery task raises an uncaught exception. To automatically trigger a `rpdb` post mortem debugger on failure, set the environment variable `VIP_CELERY_DBSTOP_IF_ERROR` to `1`. This is typically set in the `local_vip.env` file. Setting to `1` will start a pm debugger on any failed task, without having to change any code. This is good for when you aren't expecting any crashes, but are ready to debug them. You shouldn't leave this on all the time, as failed tasks will pile up waiting to be debugged and never end.
+
+### Running a task locally
+
+It is possible to run a task in a python session, using the `apply` function to run a task synchronously. **A task function should never be run directly! All voxel globe tasks are meant to be bound to a celery task and running it unbound (directly) will result in error.** The `/apps/task/status/{taskid}` endpoint can be used to view status on synchronous task calls.
+
+#### Example
+
+```
+import django
+django.setup()
+
+#Create a service object for the database
+import voxel_globe.meta.models as models
+si = models.ServiceInstance(serviceName='debug')
+si.save()
+
+#Setup logging you you see all the logging messages
+import celery.utils.log
+celery.utils.log.base_logger.setLevel(celery.utils.log.logging.DEBUG)
+
+t = tasks.generate_error_point_cloud.apply(args=(voxel_world_id, threshold, None), task_id=str(si.id))
+```
