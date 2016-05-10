@@ -146,4 +146,26 @@ In voxel globe, a typical app has two parts. The order page and the processing t
 
 ## Adding Processing Task ##
 
-12. Finally, edit `vip/settings.py` and add `voxel_globe.{app_name}` to `INSTALLED_APPS`
+1. Create `voxel_globe/{app_name}/__init__.py` 
+2. Create and edit `voxel_globe/{app_name}/tasks.py`, for example
+
+        import os
+        from os import environ as env
+
+        from celery.utils.log import get_task_logger
+        logger = get_task_logger(__name__)
+        import logging
+
+        from voxel_globe.common_tasks import shared_task, VipTask
+
+        @shared_task(base=VipTask, bind=True)
+        def {task_name}(self, voxel_world_id, prob=0.5, ,
+                              history=None):
+          pass
+
+3. Finally, edit `vip/settings.py` and add `voxel_globe.{app_name}` to `INSTALLED_APPS`
+4. Restart celery workers
+
+## Advance celery routing ###
+
+**TODO**
