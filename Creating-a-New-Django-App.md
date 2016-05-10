@@ -143,6 +143,7 @@ In voxel globe, a typical app has two parts. The order page and the processing t
 
 11. Add any models you will need to the newly created `models.py` (uncommon)
 12. Finally, edit `vip/settings.py` and add `voxel_globe.order.{app_name}` to `INSTALLED_APPS`
+13. Restart the httpd daemon
 
 ## Adding Processing Task ##
 
