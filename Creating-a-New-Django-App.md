@@ -141,6 +141,18 @@ In voxel globe, a typical app has two parts. The order page and the processing t
         </div>
         {% endblock %}
 
+11. Edit `voxel_globe/order/{app_name}/__init__.py`
+
+        default_app_config='voxel_globe.order.{app_name}.apps.{AppName}Config'
+
+11. Create and edit `voxel_globe/order/{app_name}/apps.py`
+
+        from django.apps import AppConfig
+
+        class {AppName}Config(AppConfig):
+            name = 'voxel_globe.order.{app_name}'
+            label = 'order.{app_name}'
+
 11. Add any models you will need to the newly created `models.py` (uncommon)
 12. Edit `voxel_globe/main/templates/main/html/index.html` and add the new url to the main page
 
