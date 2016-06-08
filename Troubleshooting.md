@@ -1,3 +1,5 @@
+# FAQ #
+
 - When I go to access an httpd website, I get error 400. But when I set `VIP_DJANGO_DEBUG=1` (sets `DEBUG = true` in `settings.py`) 
     - While this is typically due to a ALLOWED_HOSTS error, this should already be solved by default (unless you set VIP_DJANGO_ALLOWED_HOSTS to something bad, which you probably didn't). The NEXT hidden cause of this is if your hostname has an invalid character in it (such as an underscore _), then it will never be verified as an allowed host. Remove the invalid character, and try again.
 
