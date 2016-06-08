@@ -10,4 +10,4 @@
         GLContext is disabled due to a previous crash.
         ```
 
-    * Solution: Go to about:config, and change gfx.crash-guard.status.glcontext from 3 to 2, reload page and it should be working
+    * Solution: Enter `about:config` in your url bar, and change `gfx.crash-guard.status.glcontext` from 3 to 2, reload page and it should be working
