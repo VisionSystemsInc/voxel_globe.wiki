@@ -4,26 +4,25 @@ In voxel globe, a typical app has two parts. The order page and the processing t
 
 ## Adding Order Page ##
 
-1. From the `{voxel_globe root dir}`, `cd voxel_globe/order`
-2. `../../wrap.bat python ../manage.py startapp {app_name}`
+2. `./just manage startapp {app_name}`
 4. Edit `voxel_globe/vip/urls.py`, add a new `url` to the `urlpatterns` tuple
 5. Add the order url entry
 
-        url(r'^apps/order/{app_name}/', 
-            include('voxel_globe.order.{app_name}.urls', 
+        url(r'^apps/{app_name}/', 
+            include('voxel_globe.{app_name}.urls', 
             namespace='{app_name}')),
 
-6. Create and edit `voxel_globe/order/{app_name}/urls.py` to contain the new django endpoints, typically
+6. Create and edit `voxel_globe/{app_name}/urls.py` to contain the new django endpoints, typically
 
         from django.conf.urls import patterns, url
-        import voxel_globe.order.{app_name}.views as views
+        import voxel_globe.{app_name}.views as views
 
         urlpatterns = patterns('',
             url(r'^$', views.make_order, name='make_order'),
             url(r'^status/(?P<task_id>\d+)$', views.order_status, name="order_status"),
             )
 
-7. Edit `voxel_globe/order/{app_name}/views.py`, typically
+7. Edit `voxel_globe/{app_name}/views.py`, typically
 
         from django.shortcuts import render, redirect
         from .forms import {AppName}Form
@@ -58,7 +57,7 @@ In voxel globe, a typical app has two parts. The order page and the processing t
                          'page_title': 'Voxel Globe - {App Page Title here} Status',
                          'task': task})
 
-8. Create and edit `voxel_globe/order/{app_name}/forms.py` to add the order form, for example
+8. Create and edit `voxel_globe/{app_name}/forms.py` to add the order form, for example
 
         from django import forms
         import voxel_globe.meta.models as models
@@ -69,7 +68,7 @@ In voxel globe, a typical app has two parts. The order page and the processing t
                   newerVersion=None).order_by('name'))
 
 
-9. Create and edit `voxel_globe/order/{app_name}/templates/order/{app_name}/html/make_order.html`
+9. Create and edit `voxel_globe/{app_name}/templates/{app_name}/html/make_order.html`
 
         {% extends "main/common_header.html" %}
         {% load staticfiles %}
@@ -105,7 +104,7 @@ In voxel globe, a typical app has two parts. The order page and the processing t
         </div>
         {% endblock %}
 
-10. Create and edit `voxel_globe/order/{app_name}/templates/order/{app_name}/html/order_status.html`, for example
+10. Create and edit `voxel_globe/{app_name}/templates/{app_name}/html/order_status.html`, for example
 
         {% extends "main/common_header.html" %}
         {% load staticfiles %}
@@ -141,24 +140,12 @@ In voxel globe, a typical app has two parts. The order page and the processing t
         </div>
         {% endblock %}
 
-11. Edit `voxel_globe/order/{app_name}/__init__.py`
-
-        default_app_config='voxel_globe.order.{app_name}.apps.{AppName}Config'
-
-11. Create and edit `voxel_globe/order/{app_name}/apps.py`
-
-        from django.apps import AppConfig
-
-        class {AppName}Config(AppConfig):
-            name = 'voxel_globe.order.{app_name}'
-            label = 'order.{app_name}'
-
 11. Add any models you will need to the newly created `models.py` (uncommon)
 12. Edit `voxel_globe/main/templates/main/html/index.html` and add the new url to the main page
 
         <li><a href="{% url '{app_name}:make_order' %}">Order {App Name}</a></li>
 
-13. Finally, edit `vip/settings.py` and add `voxel_globe.order.{app_name}` to `INSTALLED_APPS`
+13. Finally, edit `vip/settings.py` and add `voxel_globe.{app_name}` to `INSTALLED_APPS`
 14. Restart the httpd daemon
 
 ## Adding Processing Task ##
