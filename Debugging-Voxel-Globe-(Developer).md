@@ -113,6 +113,13 @@ Less Preferred
 
         #include <signals.h> //At top of file
 
+        printf("%d\n", getpid());
+        raise(SIGSTOP); // Where you want the debugger to attach
+
+    Or c++ 
+
+        #include <csignals> //At top of file
+
         cout << getpid() << endl; 
         raise(SIGSTOP); // Where you want the debugger to attach
 
