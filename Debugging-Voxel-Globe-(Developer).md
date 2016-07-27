@@ -102,8 +102,8 @@ It's a little harder to get gdb attached, but there are a number of methods
 1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file
 2. Add a python set_trace (See above)
 3. Wait for python breakpoint to pause, determine pid of process (either winpdb attach tells you, or use `os.getpid()`)
-4. Run `./just gdbserver {pid#}`, choose which celery worker to execute in. Note the port number printed out to the screen.
-5. Connect your favorite gdb debugger to connect to remote gdb, using `localhost:{port#}`
+3. Run program, wait for it to pause, and run `./just gdbserver`, choose the container from the list, then the pid# from the list
+4. Connect your favorite gdb debugger to connect to remote gdb, using `localhost:{port#}` printed
 
 #### Method 2 ####
 
@@ -117,5 +117,5 @@ Less Preferred
         raise(SIGSTOP); // Where you want the debugger to attach
 
 2. Run `./just vxl restart celery`
-3. Run program, wait for it to pause, and run `./just gdbserver {pid#}`
-4. Connect your favorite gdb debugger to connect to remote gdb, using `localhost:{port#}`
+3. Run program, wait for it to pause, and run `./just gdbserver`, choose the container from the list, then the pid# from the list
+4. Connect your favorite gdb debugger to connect to remote gdb, using `localhost:{port#}` printed
