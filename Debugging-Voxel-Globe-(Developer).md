@@ -100,7 +100,7 @@ It's a little harder to get gdb attached, but there are a number of methods
 #### Method 1 ####
 
 1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file
-2. Add a python set_trace (See above)
+2. Add a python set_trace (See above). This is optional, just to determine the PID and pause the python before the C++ starts to set a breakpoint. If using notebook, this is less necessary
 3. Wait for python breakpoint to pause, determine pid of process (either winpdb attach tells you, or use `os.getpid()`)
 3. Run program, wait for it to pause, and run `./just gdbserver`, choose the container from the list, then the pid# from the list
 4. Connect your favorite gdb debugger to connect to remote gdb, using `localhost:{port#}` printed
@@ -126,3 +126,14 @@ Less Preferred
 2. Run `./just vxl restart celery`
 3. Run program, wait for it to pause, and run `./just gdbserver`, choose the container from the list, then the pid# from the list
 4. Connect your favorite gdb debugger to connect to remote gdb, using `localhost:{port#}` printed
+
+#### Attaching a debugger ####
+
+For example Eclipse, because it's the only one I know how to
+
+1. Start Eclipse (with CDT installed)
+2. Run-> Debug Configuration...
+3. Create New, under debugger Tab, open connection sub-tab, and enter localhost and port number from previous section
+4. Under Source Tab, Click Add... File System Directory (or similar), enter the external directory of voxel_globe (not the vxl_src dir)
+5. Apply, Debug
+
