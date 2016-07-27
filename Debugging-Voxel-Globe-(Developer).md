@@ -36,7 +36,7 @@ See firebug/firefox build in Development tools. Sometimes using Chrome is also u
 Debugging a celery task can be hard at first. Some tools have been included to ease this process.
 
 
-### vsi.tools.vdb
+### vsi.tools.vdb - Debugging in Python
 
 Some VSI Debugging (vdb) tools have been written to get a debugger into the actual processing task. The typical debugging approach won't work for a number of reasons
 
@@ -92,3 +92,30 @@ celery.utils.log.base_logger.setLevel(celery.utils.log.logging.DEBUG)
 
 t = tasks.generate_error_point_cloud.apply(args=(voxel_world_id, threshold, None), task_id=str(si.id))
 ```
+
+### Debugging C++ (Currently Notebook/Celery workers only) ###
+
+It's a little harder to get gdb attached, but there are a number of methods
+
+#### Method 1 ####
+
+1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file
+2. Add a python set_trace (See above)
+3. Wait for python breakpoint to pause, determine pid of process (either winpdb attach tells you, or use `os.getpid()`)
+4. Run `./just gdbserver {pid#}`, choose which celery worker to execute in. Note the port number printed out to the screen.
+5. Connect your favorite gdb debugger to connect to remote gdb, using `localhost:{port#}`
+
+#### Method 2 ####
+
+Less Preferred
+
+1. Modify C. Add
+
+    #include <signals.h> //At top of file
+
+    cout << getpid() << endl; 
+    raise(SIGSTOP); // Where you want the debugger to attach
+
+2. Run `./just vxl restart celery`
+3. Run program, wait for it to pause, and run `./just gdbserver {pid#}`
+4. Connect your favorite gdb debugger to connect to remote gdb, using `localhost:{port#}`
