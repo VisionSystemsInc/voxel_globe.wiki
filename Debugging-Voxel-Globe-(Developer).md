@@ -154,13 +154,6 @@ Less Preferred
 2. Run `./just vxl restart celery`
 3. User either [Method 1](#method-1) or [Method 2](#method-2) to connect to gdb server
 
-#### Attaching a debugger ####
+#### Method 4 ####
 
-For example Eclipse, because it's the only one I know how to
-
-1. Start Eclipse (with CDT installed)
-2. Run-> Debug Configuration...
-3. Create New, under debugger Tab, open connection sub-tab, and enter localhost and port number from previous section
-4. Under Source Tab, Click Add... File System Directory (or similar), enter the external directory of voxel_globe (not the vxl_src dir)
-5. Apply, Debug
-
+1. Run `./just gdb`. This will start gdb inside the docker in tui mode
