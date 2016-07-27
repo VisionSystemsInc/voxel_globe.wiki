@@ -118,7 +118,7 @@ Less Preferred
 
     Or c++ 
 
-        #include <csignals> //At top of file
+        #include <csignal> //At top of file
 
         cout << getpid() << endl; 
         raise(SIGSTOP); // Where you want the debugger to attach
