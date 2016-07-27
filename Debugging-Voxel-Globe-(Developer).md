@@ -111,7 +111,7 @@ Less Preferred
 
 1. Modify C. Add
 
-    #include <signals.h> //At top of file
+    \#include <signals.h> //At top of file
 
     cout << getpid() << endl; 
     raise(SIGSTOP); // Where you want the debugger to attach
