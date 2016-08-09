@@ -1,6 +1,6 @@
 # Let's Encrypt #
 
-1. You much have ports 80 and 443 directed to your host and docker container. NO OTHER ports are allowed (for security reasons)
+1. You must have ports 80 and 443 directed to your host and docker container. NO OTHER ports are allowed (for security reasons) (I was able to get it working using ONLY port 443...)
 2. Modify your local_vip.env file to contain
 
     ```
