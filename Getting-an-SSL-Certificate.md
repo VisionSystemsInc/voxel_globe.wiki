@@ -1,6 +1,7 @@
 # Let's Encrypt #
 
-1. You must have ports 80 and 443 directed to your host and docker container. NO OTHER ports are allowed (for security reasons) (I was able to get it working using ONLY port 443...)
+1. You must have ports 80 and 443 directed to your host and docker container. NO OTHER ports are allowed (for security reasons) (I was able to get it working using ONLY port 443 if port 80 is disable, and vice versa...) This means if you are behind a firewall to the internet, you must have these ports forwarded. **Advanced:** If you are behind a complicated reverse proxy, you need `/.well-known/acme-challenge/` exposed.
+
 2. Modify your local_vip.env file to contain
 
     ```
