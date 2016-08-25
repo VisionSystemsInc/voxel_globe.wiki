@@ -10,7 +10,7 @@
 
     Both the domain name and email address are important. The email address is required to retrieve a lost cert, and the domain name must point to the host machine.
 
-    *Internally* `/etc/letsencrypt/live/${VIP_LETSENCRYPT_DOMAINNAME}/fullchain.pem` and `/etc/letsencrypt/live/${VIP_LETSENCRYPT_DOMAINNAME}/privkey.pem` are used for your certs. This default behavior should be enough for typical use.
+    **Internally** `/etc/letsencrypt/live/${VIP_LETSENCRYPT_DOMAINNAME}/fullchain.pem` and `/etc/letsencrypt/live/${VIP_LETSENCRYPT_DOMAINNAME}/privkey.pem` are used for your certs in the containers. This default behavior should be enough for typical use.
 
 3. By running `./just le-cert` you are agreeing to the [Let's Encrypt Terms of Service](https://letsencrypt.org/documents/LE-SA-v1.0.1-July-27-2015.pdf). Run `./just le-cert` to get an ssl cert (that is stored internally in the ssl volume)
 
