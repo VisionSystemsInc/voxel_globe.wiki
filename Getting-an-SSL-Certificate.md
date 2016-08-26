@@ -13,7 +13,7 @@
 
     **Internally** `/etc/letsencrypt/live/${VIP_LETSENCRYPT_DOMAINNAME}/fullchain.pem` and `/etc/letsencrypt/live/${VIP_LETSENCRYPT_DOMAINNAME}/privkey.pem` are used for your certs in the containers. This default behavior should be enough for typical use.
 
-3. Make sure you have nginx running, `./just start nginx`
+3. Make sure you have nginx running, `./just start uwsgi daphne nginx`
 
 3. By running `./just le-cert` you are agreeing to the [Let's Encrypt Terms of Service](https://letsencrypt.org/documents/LE-SA-v1.0.1-July-27-2015.pdf). Run `./just le-cert` to get an ssl cert (that is stored internally in the ssl volume)
 
