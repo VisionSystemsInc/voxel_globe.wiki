@@ -157,3 +157,46 @@ Less Preferred
 #### Method 4 ####
 
 1. Run `./just gdb`. This will start gdb inside the docker in tui mode
+
+## Printf debugging ##
+
+Ideally, printing in a piece of python/C++ code should output to the logs. This is sometimes not direct, trivial, or instant, making debugging difficult. This section goes over each program to explain the caveats
+
+1. Nginx
+
+    There is no custom code running on nginx. There is a [3rd party mod](https://www.nginx.com/resources/wiki/modules/echo/) needed to echo in an nginx config, not included in voxel_globe
+
+2. Asgi (runworker)
+
+    `stdout` and `stderr` should both just work in `python` and `c`. `stderr` always just works. `stdout` was buffered, but with the `-u` flag added, it should work too now.
+
+3. Uwsgi
+
+    `stdout` and `stderr` should both just work in `python` and `c`
+
+4. Daphne
+
+    `stdout` was buffered, but with `-u` flag added, it is now unbuffered. Currently no voxel_globe code runs in Daphne, so there is no way to print in it, but there is no need to either. If there ever is, `stdout` and `stderr` should work
+
+5. rabbitmq N/A
+
+    RabbitMQ is a black box, soon to be replaced by redis
+
+6. Notebook
+
+    Notebook is tricky. Python `python stdout` prints in notebook, and `python stderr` prints in the notebook, in red. `C stdout`, and `C stderr` print out in the logs.
+
+7. Redis N/A
+
+    Redis is a black box. There is supposedly a "redis desktop manager" useful for exploring redis with
+
+8. Flower N/A
+9. Postgresql N/A. There are ways to print out ever SQL query in Django
+10. celery
+
+    Python `stdout` and `stderr` are redirected to the logging via a LoggingProxy. There is no good way (and many bad ways) to capture C `stdout` and `stderr`. One such way is using `vsi.tools.redirect.StdRedirect`
+
+        with StdRedirect(open(os.path.join(voxel_globe.tools.log_dir(), 
+                                     self.request.id)+'_out.log', 'w'),
+                   open(os.path.join(voxel_globe.tools.log_dir(), 
+                                     self.request.id)+'_err.log', 'w')):
