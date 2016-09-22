@@ -73,6 +73,8 @@ voxel_globe.event_trigger.tasks.event_trigger
 voxel_globe.filter_number_observations.tasks.filter_number_observations
 ```
 
+This will dump you into the celery prerun section. Step up `celery/app/trace.py` and set ip the `-*- TRACE -*-` section where `fun` is called, then step in `self.run` in `__protected_call__`. At this point, you should be in *your* celery task.
+
 Sometime `set_trace` isn't convenient. Another useful trick is `vsi.tools.vdb_rpdb.dbstop_if_error`/`vsi.tools.vdb_rpdb2.dbstop_if_error` which will automatically attach a post mortem debugger after an uncaught python exception. This is useful for only entering the debugger for failed tasks (albeit after the program has crashed and can no longer be recovered).
 
 Celery has an `on_failure` method that is called when ANY celery task raises an uncaught exception. To automatically trigger a `rpdb` post mortem debugger on failure, set the environment variable `VIP_CELERY_DBSTOP_IF_ERROR` to `1`. This is typically set in the `local_vip.env` file. Setting to `1` will start a pm debugger on any failed task, without having to change any code. This is good for when you aren't expecting any crashes, but are ready to debug them. You shouldn't leave this on all the time, as failed tasks will pile up waiting to be debugged and never end.
