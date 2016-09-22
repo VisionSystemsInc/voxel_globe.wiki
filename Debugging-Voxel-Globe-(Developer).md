@@ -65,7 +65,13 @@ just winpdb
 
 ---
 
-~~To automatically break on the start of a task, set the environment variable `VIP_CELERY_DBSTOP_ON_START` to a regular expression for the task name (`.*` for all tasks).~~
+To automatically break on the start of a task, set the environment variable `VIP_CELERY_DBSTOP_ON_START` to a regular expression for the task name (`.*` for all tasks). The regex matches the task name, for example
+
+```
+voxel_globe.create_site.tasks.create_site
+voxel_globe.event_trigger.tasks.event_trigger
+voxel_globe.filter_number_observations.tasks.filter_number_observations
+```
 
 Sometime `set_trace` isn't convenient. Another useful trick is `vsi.tools.vdb_rpdb.dbstop_if_error`/`vsi.tools.vdb_rpdb2.dbstop_if_error` which will automatically attach a post mortem debugger after an uncaught python exception. This is useful for only entering the debugger for failed tasks (albeit after the program has crashed and can no longer be recovered).
 
