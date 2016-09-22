@@ -58,6 +58,11 @@ vdb.set_trace(_rpdb2_pwd="synsepalum dulcificum")
 
 Start up `winpdb`, using the same password, and attach to your program where the `set_trace` left off.
 
+```
+just build_winpdb
+just winpdb
+```
+
 ---
 
 ~~To automatically break on the start of a task, set the environment variable `VIP_CELERY_DBSTOP_ON_START` to a regular expression for the task name (`.*` for all tasks).~~
