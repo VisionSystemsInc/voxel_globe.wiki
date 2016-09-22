@@ -169,7 +169,10 @@ Less Preferred
 
 #### Method 4 ####
 
-1. Run `./just gdb`. This will start gdb inside the docker in tui mode
+1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file, or else you won't have `vxl_src`
+2. Run `just gdb`. This will start gdb inside the docker in tui mode
+3. Select the process to attach to
+4. Debug!
 
 ## Printf debugging ##
 
