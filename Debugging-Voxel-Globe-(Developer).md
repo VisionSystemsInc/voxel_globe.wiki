@@ -199,7 +199,7 @@ Ideally, printing in a piece of python/C++ code should output to the logs. This 
 
 7. Redis N/A
 
-    Redis is a black box. There is supposedly a "redis desktop manager" useful for exploring redis with
+    Redis is a black box. There is a "redis desktop manager" useful for exploring redis with. `just build_rdm rdm`
 
 8. Flower N/A
 9. Postgresql N/A. There are ways to print out ever SQL query in Django
