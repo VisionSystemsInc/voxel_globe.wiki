@@ -1,5 +1,3 @@
-# Debugging #
-
 There are many moving pieces in Voxel Globe to debug, such as 
 
 - The client 
@@ -11,32 +9,32 @@ There are many moving pieces in Voxel Globe to debug, such as
 
 How to get a debugging into each stage will be covered in the following sections
 
-## Debugging Javascript on the Client ##
+# Debugging Javascript on the Client #
 
 See firebug/firefox build in Development tools. Sometimes using Chrome is also useful
 
-## Debugging CSS on the client ##
+# Debugging CSS on the client #
 
 *TODO*
 
-## Debugging the webserver ##
+# Debugging the webserver #
 
 *TODO* - `VIP_DJANGO_DEBUG`, `VIP_DJANGO_TEMPLATE_DEBUG`, `VIP_HTTPD_DEBUG_INDEXES`
 
-## Debugging the job queue ##
+# Debugging the job queue #
 
 *TODO* - Flower, rabbitmq http interface, and basic CLI commands, and maybe python amqp tricks?
 
-## Debugging the database ##
+# Debugging the database #
 
 *TODO* - Django admin portal and `pgadmin3`
 
-## Debugging celery tasks ##
+# Debugging celery tasks #
 
 Debugging a celery task can be hard at first. Some tools have been included to ease this process.
 
 
-### vsi.tools.vdb - Debugging in Python
+## vsi.tools.vdb - Debugging in Python
 
 Some VSI Debugging (vdb) tools have been written to get a debugger into the actual processing task. The typical debugging approach won't work for a number of reasons
 
@@ -49,7 +47,7 @@ Two different debuggers are wrapped in vsi.tools.vdb to give you debugging acces
 1. `rpdb` - The [rpdb](https://pypi.python.org/pypi/rpdb/) library is wrapped in `vsi.tools.vdb_rpdb` to give your telnet access to the original `pdb` library. The default is to server on port 4444. It's a bit crude, but works for simple debugging
 2. `rpdb2` - The [rpdb2](http://winpdb.org/) library is wrapped in `vsi.tools.vdb_rpdb2` to give you network access to a debugger simliar to pdb, but is actually running in pythons built in profiler instead. This has some speed benefits and can also handle multiple threads and can follow (one process only, but you get to pick with process) multi process forking. You can debug the program using either the `rpdb2` command line tool or the `winpdb` GUI tool.
 
-#### Example
+### Example
 
 ```
 import vsi.tools.vdb_rpdb2 as vdb
@@ -79,11 +77,11 @@ Sometime `set_trace` isn't convenient. Another useful trick is `vsi.tools.vdb_rp
 
 Celery has an `on_failure` method that is called when ANY celery task raises an uncaught exception. To automatically trigger a `rpdb` post mortem debugger on failure, set the environment variable `VIP_CELERY_DBSTOP_IF_ERROR` to `1`. This is typically set in the `local_vip.env` file. Setting to `1` will start a pm debugger on any failed task, without having to change any code. This is good for when you aren't expecting any crashes, but are ready to debug them. You shouldn't leave this on all the time, as failed tasks will pile up waiting to be debugged and never end.
 
-### Running a task locally
+## Running a task locally
 
 It is possible to run a task in a python session, using the `apply` function to run a task synchronously. **A task function should never be run directly! All voxel globe tasks are meant to be bound to a celery task and running it unbound (directly) will result in error.** The `/apps/task/status/{taskid}` endpoint can be used to view status on synchronous task calls.
 
-#### Example
+### Example
 
 ```
 #Normally handled by celery-django
@@ -106,11 +104,11 @@ celery.utils.log.base_logger.setLevel(celery.utils.log.logging.DEBUG)
 t = tasks.generate_error_point_cloud.apply(args=(voxel_world_id, threshold, None), task_id=str(si.id))
 ```
 
-### Debugging C++ (Currently Notebook/Celery workers only) ###
+## Debugging C++ (Currently Notebook/Celery workers only) ##
 
 It's a little harder to get gdb attached, but there are a number of methods
 
-#### Method 1 ####
+### Method 1 ###
 
 1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file
 2. Determine the pid of the target process. Either `os.getpid()` in python, `getpid()` in C/C++, or some other form of inspection. A more complicated approach is to add a python set_trace (See above) just to determine the PID and pause the python before the C++ starts to set a breakpoint.
@@ -127,7 +125,7 @@ It's a little harder to get gdb attached, but there are a number of methods
 7. A PID list should pop up listing all the pids in the container. Select the one you want to debug, and click the OK button
 8. You must be in the debug perspective, and have the console up, in gdb (not gdb-traces), and type the `share` command in. This will cause all shared libraries to be loaded. Now breakpoints and debugging should work as normal
 
-#### Method 2 ####
+### Method 2 ###
 
 Unlike Method 1, gdbserver is run against a specific pid. Method 1 should be superior, but just in case
 
@@ -146,7 +144,7 @@ Unlike Method 1, gdbserver is run against a specific pid. Method 1 should be sup
 5. You no longer have to (but can if you want) Go to the source tab and add `{voxel_globe_repo_dir}/external` to get the source files to break correctly. This is also handled by `gdbinit` now
 6. Click Debug. From now on you can just run Launch. You will only have to reconfigure it every time the port number changes (or you switch which container you are debugging, since it will be a different port number)
 
-#### Method 3 ####
+### Method 3 ###
 
 Less Preferred
 
@@ -167,14 +165,14 @@ Less Preferred
 2. Run `./just vxl restart celery`
 3. User either [Method 1](#method-1) or [Method 2](#method-2) to connect to gdb server
 
-#### Method 4 ####
+### Method 4 ###
 
 1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file, or else you won't have `vxl_src`
 2. Run `just gdb`. This will start gdb inside the docker in tui mode
 3. Select the process to attach to
 4. Debug!
 
-## Printf debugging ##
+# Printf debugging #
 
 Ideally, printing in a piece of python/C++ code should output to the logs. This is sometimes not direct, trivial, or instant, making debugging difficult. This section goes over each program to explain the caveats
 
