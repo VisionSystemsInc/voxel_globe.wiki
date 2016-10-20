@@ -71,7 +71,7 @@ voxel_globe.event_trigger.tasks.event_trigger
 voxel_globe.filter_number_observations.tasks.filter_number_observations
 ```
 
-This will dump you into the celery prerun section. Step up `celery/app/trace.py` and set ip the `-*- TRACE -*-` section where `fun` is called, then step in `self.run` in `__protected_call__`. At this point, you should be in *your* celery task.
+This will dump you into the celery prerun section. Step up `celery/app/trace.py` and step in the `-*- TRACE -*-` `try` section where `fun` is called, then step in `self.run` in `__protected_call__`. At this point, you should be in *your* celery task.
 
 Sometime `set_trace` isn't convenient. Another useful trick is `vsi.tools.vdb_rpdb.dbstop_if_error`/`vsi.tools.vdb_rpdb2.dbstop_if_error` which will automatically attach a post mortem debugger after an uncaught python exception. This is useful for only entering the debugger for failed tasks (albeit after the program has crashed and can no longer be recovered).
 
