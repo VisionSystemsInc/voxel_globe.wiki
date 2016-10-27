@@ -15,3 +15,7 @@ The link https://localhost/ will automatically route you to a login page. All co
 [[images/login.png]]
 
 The default username and password are `vip`. (See [here](Change-Django-Password) change the username and password)
+
+Upon logging in, you should see the main page similar to:
+
+[[images/main.png]]
