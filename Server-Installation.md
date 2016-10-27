@@ -1,3 +1,11 @@
+# TL;DR
+
+1. Install Docker, git, and git-lfs (and nvidia drivers in Linux)
+2. `git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git`
+3. `cd voxel_globe`
+4. `./just install`
+5. `./just start`
+
 # Supported Operating Systems
 
 Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of the algorithms require GPU support, and currently GPU is only supported in Linux. Windows GPU support will probably never be added due to numerous issues (such as [celery](http://docs.celeryproject.org/en/master/whatsnew-4.0.html#removed-features), and GPU Passthrough limiatation). Unless technology changes, Windows and Mac will not support GPU use. When VoxelGlobe runs in Windows/Mac, it will default to CPU when possible, and fail when it needs CUDA.
@@ -69,6 +77,42 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
 
 # Installation
 
-`git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git`
+## Cloning
 
+- The easiest way to clone is to
 
+```
+git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git
+```
+
+- The quickest way to clone is to
+
+```
+GIT_LFS_SKIP_SMUDGE=1 git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git
+cd voxel_globe
+git lfs pull
+```
+
+If you are not set up to do ssh checkout (on github and bitbucket), you can switch the submodules over to http
+
+```
+git clone http://github.com/visionsystemsinc/voxel_globe.git
+cd voxel_globe
+./just http-submodules
+git submodule init
+git submodule update
+```
+
+## Setup
+
+Once you are in the voxel_globe repo dir, simply run
+
+```
+./just install
+```
+
+## Starting
+
+```
+./just start
+```
