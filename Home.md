@@ -5,6 +5,6 @@ VoxelGlobe is tested using the latest version of Firefox (49.0.1), but any recen
 
 #Getting Started
 
-1. [Installing the VoxelGlobe Server](Server Installation)
+1. [Installing the VoxelGlobe Server](Server-Installation)
 2. Starting the VoxelGlobe Server
 3. VoxelGlobe Client Tutorial
