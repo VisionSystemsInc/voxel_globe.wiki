@@ -18,4 +18,4 @@ The default username and password are `vip`. (See [here](Change-Django-Password)
 
 Upon logging in, you should see the main page similar to:
 
-[[images/main.png]]
+[[images/main_page.png]]
