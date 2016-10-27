@@ -24,7 +24,8 @@ The default username and password are `vip`. (See [here](Change-Django-Password)
 
 ##Main Page
 
-Once you log in, you will arrive at the VoxelGlobe Home page. The [[images/home_button.png]] icon in the upper left hand corner will always return you to the Home page. On the top right, you will see your username and you can change the password you would like to use instead of the VSI supplied password. Logging out will end your session and you will have to log in again before accessing anything. The rest of the links ac-cess the different applications. The following sections will start from the Home Page, unless otherwise specified.
+Once you log in, you will arrive at the VoxelGlobe Home page. 
 
 [[images/main_page.png]]
 
+The [[images/home_button.png]] icon in the upper left hand corner will always return you to the Home page. On the top right, you will see your username. Clicking your username will allow you to change the password you would like to use instead of the supplied password or log out, which will end your session and you will have to log in again before accessing anything. The rest of the links access the different applications.
