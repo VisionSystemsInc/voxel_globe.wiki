@@ -2,9 +2,9 @@
 
 Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of the algorithms require GPU support, and currently GPU is only supported in Linux. Windows GPU support will probably never be added due to numerous issues (such as [celery](http://docs.celeryproject.org/en/master/whatsnew-4.0.html#removed-features), and GPU Passthrough limiatation). Unless technology changes, Windows and Mac will not support GPU use. When VoxelGlobe runs in Windows/Mac, it will default to CPU when possible, and fail when it needs CUDA.
 
-# Linux (Recommended)
-
 ## Requirements
+
+### Linux (Recommended)
 
 1. Nvidia Drivers
     1. Mint - If your graphics card is from NVIDIA, once in Linux Mint, perform the following steps to install the NVIDIA drivers:
@@ -46,7 +46,7 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
 
     2. Run `sudo git lfs install` once, **or** `git lfs install` for every non-root user you want git checkout to work for (probably just your user account).
 
-# Mac
+### Mac
 
 2. [Docker](https://docs.docker.com/engine/installation/)
 3. [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
@@ -57,7 +57,7 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
         - If for any reason this does not work, or you do not have permission, just go [here](https://github.com/github/git-lfs/releases) and download the latest Mac AMD64 package. Untar the `git-lfs` executable and put it in your path (or run `install.sh` if you do have permissions).
     2. Run `sudo git lfs install` once, **or** `git lfs install` for every non-root user you want git checkout to work for (probably just your user account).
 
-# Windows
+### Windows
 
 2. [Docker](https://docs.docker.com/engine/installation/)
 3. [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
@@ -66,3 +66,9 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
         - Go [here](https://git-lfs.github.com/) and click download, and run the installer
         - If for any reason this does not work, you do not have root, or you are using another operating system, just go  [here](https://github.com/github/git-lfs/releases) and download the latest Windows AMD64 package. Unzip the `git-lfs` executable and put it in your path.
     2. As administrator, run `git lfs install --system` once, **or** `git lfs install` for every user you want git checkout to work for (probably just your user account).
+
+# Installation
+
+`git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git`
+
+
