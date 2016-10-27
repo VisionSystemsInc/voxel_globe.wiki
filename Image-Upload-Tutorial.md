@@ -2,7 +2,7 @@
 
 Selecting “Upload” will take you to the upload session page, where you can start a new upload (Start New Upload).
 
-[[images/Screenshot from 2016-10-27 19-17-53]]
+[[images/Screenshot from 2016-10-27 19-17-53.png]]
 
 To start a new upload, enter a name in the "New Session Name" box and choose the upload type, Image. There are type category  types you must pick for for Image Uploads, the Metadata Type and the Payload Type.
 
