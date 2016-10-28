@@ -15,19 +15,19 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
 ### Linux (Recommended)
 
 1. Nvidia Drivers
-    1. Mint - If your graphics card is from NVIDIA, once in Linux Mint, perform the following steps to install the NVIDIA drivers:
-        1. Run the Driver Manager
+    1. Mint - If your graphics card is from NVIDIA, perform the following steps to install the NVIDIA drivers:
+        1. Open the Driver Manager
         2. Choose the NVIDIA drivers and wait for them to be installed
         3. Reboot the computer
     2. Other - You generally have a number of ways you can install Nvidia drivers in Linux
-        1. Install the NVidia driver for your card by searching [NVidia](http://www.nvidia.com/Download/index.aspx?lang=en-us), download driver and run.
+        1. Install the NVIDIA driver for your card by searching [NVIDA](http://www.nvidia.com/Download/index.aspx?lang=en-us), download driver and run the installer.
         2. Install the CUDA repo and use your package manager to install cuda
             1. Go [here](https://developer.nvidia.com/cuda-downloads)
-            2. Select Linux, x86_64, your Operating System or closest equivalent, OS Version, then download the rpm(network) file (choosing the (local options will work too, but not covered here)
+            2. Select Linux, x86_64, your Operating System or closest equivalent, OS Version, then download the rpm(network) file (local options will work too, but not covered here)
             3. `sudo yum install cuda-repo-rhel7-8.0.44-1.x86_64.rpm`
             4. Install the [EPEL Repo](https://support.rackspace.com/how-to/install-epel-and-additional-repositories-on-centos-and-red-hat/)
             5. `sudo yum install cuda`
-        3. Install the CUDA repo and use your package manager to install just the nvidia driver (untested)
+        3. Install the CUDA repo and use your package manager to install **just** the nvidia driver (untested)
             1. Same as above, but instead of `sudo yum install cuda` try `yum install nvidia-kmod.x86_64 xorg-x11-drv-nvidia.x86_64 xorg-x11-drv-nvidia-gl.x86_64 xorg-x11-drv-nvidia-libs.x86_64`
         4. Ubuntu (Not tested)
             - [Ubuntu Community Instructions](https://help.ubuntu.com/community/BinaryDriverHowto/Nvidia#Installation)
