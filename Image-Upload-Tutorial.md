@@ -49,7 +49,7 @@ Let’s walk through this. Using Providence data, click “Select files…” Fi
 
 Next click “Select files…” again, and this time select all the `txt` files and the `ingest_voxel_globe.json` file and click “Open”. If all the files are in the same directory, this can be done in one step instead of two. The upload page is flexible enough to allow this.
 
-Now that all the files have been selected for upload, you will see all 391 files under “Files Selected for Upload" as seen here:
+Now that all the files have been selected for upload, you will see all 363 files under “Files Selected for Upload" as seen here:
 
 [[images/Screenshot from 2016-10-27 20-02-33.png]]
 
