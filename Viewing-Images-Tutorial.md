@@ -1,10 +1,10 @@
 Viewing the images and cameras can be accomplished using the "Image View" application. Viewing the cameras can be accomplished using the Tie Point Creator application. Creating tie points is covered [here](tiepoint-tutorial)
 
-Select the "Image View" link. Clicking the [[images/imageicon.png]] icon opens and closes the "Image Set" selection slide out.
+Select the "Image View" link. Clicking the <img src="../images/imageicon.png" width="20" height="20"/> icon opens and closes the "Image Set" selection slide out.
 
 [[images/image_view_select.png]]
 
-When you upload a new dataset, the Image Set is created for you. Select your recently uploaded dataset (Providence for the tutorial), and click the [[images/imageicon.png]] icon to close the list.
+When you upload a new dataset, the Image Set is created for you. Select your recently uploaded dataset (Providence for the tutorial), and click the <img src="../images/imageicon.png" width="20" height="20"/> icon to close the list.
 
 [[images/image_view.png]]
 
@@ -23,7 +23,7 @@ To view the cameras, return to the Home page and select the "Tie Point Creator"
 
 [[images/tiepoint_creator_select.png]]
 
-The [[images/globe.png]] icon is for Tie Point selection, not used here. Select your recently uploaded dataset, for the tutorial, use the Providence Image Sequence and Providence KRT for the Camera Set, and click the [[images/imageicon.png]] icon to close the list.
+The <img src="../images/globe.png" width="20" height="20"/> icon is for Tie Point selection, not used here. Select your recently uploaded dataset, for the tutorial, use the Providence Image Sequence and Providence KRT for the Camera Set, and click the <img src="../images/imageicon.png" width="20" height="20"/> icon to close the list.
 
 [[images/tiepoint_camera_viewer.png]]
 
