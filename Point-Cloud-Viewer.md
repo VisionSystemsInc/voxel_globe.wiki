@@ -13,6 +13,16 @@ Once the points have been loaded in the browser, you will see
 
 [[images/cesium_point_cloud.png]]
 
+You can click on a point to retrieve the latitude, longitude, and altitude of the point. If the point cloud was generated with LE/CE statistics, they will be displayed too.
 
+**Note**: It is very easy to click between points and actually click a point in the background with Cesium
 
 ## Potree Point Cloud Viewer
+
+Similar to the Cesium viewer, start the "Potree Point Cloud Viewer" and load the voxel world.
+
+[[images/potree_point_cloud.png]]
+
+Clicking the *i* icon in the lower right will allow you to select points to get further information.
+
+**Note**: It is very difficult to click a desired point due to a bug in Potree which always selects the last point along array, almost guaranteeing you select a background point. The best way around this is to rotate the world so that the background is void of extra points.
