@@ -34,7 +34,7 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
             - [A PPA](http://www.webupd8.org/2016/06/how-to-install-latest-nvidia-drivers-in.html)
 2. [Docker](https://docs.docker.com/engine/installation/)
 3. [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-5. [Git-LFS](https://github.com/github/git-lfs/wiki/Installation)
+4. [Git-LFS](https://github.com/github/git-lfs/wiki/Installation)
     1. Install git-lfs
         - For Debian operating systems (Ubuntu, Mint, etc...) run
 
