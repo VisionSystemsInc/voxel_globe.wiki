@@ -8,4 +8,4 @@ To start a new upload, enter a name in the "New Session Name" box and select "Co
 
 - Comma Separate Values ([csv](control-point-csv-format))
 
-The rest of the upload process is the same as uploading [images](Image-Upload-Tutorial)
+The rest of the upload process is the same as uploading [images](Image-Upload-Tutorial).
