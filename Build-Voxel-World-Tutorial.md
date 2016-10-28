@@ -16,6 +16,15 @@ Using some a priori knowledge, you can change any of the values and update the b
 
 Next, set the voxel size to approximate GSD. 
 
+The defaults will work for Providence
+- South - `-200 meters`
+- West - `-50 meters`
+- Bottom - `-100 meters`
+- North - `200 meters`
+- East - `350 meters`
+- Top - `100 meters`
+- Voxel Size - `0.5 meters`
+
 After selecting your bounding box, click submit and the processing will begin. First, the images are copied from the Image server to the Processing server, next each image is processed for the update cycle. There are a total of 5 update cycles, with a refine between each update, followed by a final color update. Once the processing is complete, and the database is updated with a new voxel world.
 
 To preview the newly generated voxel world, see the [point cloud](Order-Point-Cloud-Tutorial), then the [point cloud viewer](Point-Cloud-Viewer-Tutorial) can be used.
