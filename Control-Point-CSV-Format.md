@@ -1,7 +1,7 @@
 The CSV files format contains 5 columns.
 
 1. Control point name - Using common CSV format, so if the name contains a comma, the field needs to be in quotes
-2. SRID – The Spatial Reference ID number. This identifies the spatial reference system (like the coordinate system, etc…) the 3d point is in. Most commonly, WGS-84 whose SRID is 4326, where height is meters above the WGS-84 ellipsoid. For EGM96 altitudes, use 7428.
+2. SRID – The Spatial Reference ID number. This identifies the spatial reference system (like the coordinate system, etc…) the 3D point is in. Most commonly, WGS-84 whose SRID is 4326, where height is meters above the WGS-84 ellipsoid. For EGM96 altitudes, use 7428.
 3. Longitude - Signed decimal number in degrees
 4. Latitude - Signed decimal number in degrees
 5. Altitude - Signed decimal number in meters
