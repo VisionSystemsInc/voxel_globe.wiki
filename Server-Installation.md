@@ -15,12 +15,12 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
 ### Linux (Recommended)
 
 1. Nvidia Drivers
-    1. Mint - If your graphics card is from NVIDIA, perform the following steps to install the NVIDIA drivers:
+    1. Mint - If your graphics card is from Nvidia, perform the following steps to install the Nvidia drivers:
         1. Open the Driver Manager
-        2. Choose the NVIDIA drivers and wait for them to be installed
+        2. Choose the Nvidia drivers and wait for them to be installed
         3. Reboot the computer
     2. Other - You generally have a number of ways you can install Nvidia drivers in Linux
-        1. Install the NVIDIA driver for your card by searching [NVIDA](http://www.nvidia.com/Download/index.aspx?lang=en-us), download driver and run the installer.
+        1. Install the Nvidia driver for your card by searching [Nvidia](http://www.nvidia.com/Download/index.aspx?lang=en-us), download driver and run the installer.
         2. Install the CUDA repo and use your package manager to install cuda
             1. Go [here](https://developer.nvidia.com/cuda-downloads)
             2. Select Linux, x86_64, your Operating System or closest equivalent, OS Version, then download the rpm(network) file (local options will work too, but not covered here)
