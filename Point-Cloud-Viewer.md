@@ -5,4 +5,14 @@ There are two way of viewing a point cloud
 
 ## Cesium Point Cloud Viewer
 
+To view a point cloud, start by clicking the "Cesium Point Cloud Viewer" application link. Click the "Load a Voxel World" button.
+
+[[images/cesium_point_cloud_load.png]]
+
+Once the points have been loaded in the browser, you will see 
+
+[[images/cesium_point_cloud.png]]
+
+
+
 ## Potree Point Cloud Viewer
