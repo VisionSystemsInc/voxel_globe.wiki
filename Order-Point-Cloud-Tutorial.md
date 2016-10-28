@@ -14,4 +14,6 @@ Generating an LE/CE pointcloud is a very slow and lengthy process. While using a
 
 [[images/lece_pointcloud.png]]
 
+For every images, a significant amount of the time is spend in a precast1 and pre_accumulate step. The last step to take considerable time is the export to ply stage.
+
 Once you have generated a point cloud, use the [point cloud viewer](Point-Cloud-Viewer) to visualize the pointcloud, or [download](Download) it in ply format.
