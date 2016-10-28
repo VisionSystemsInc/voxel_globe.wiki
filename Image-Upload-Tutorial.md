@@ -15,11 +15,11 @@ The payload type refers to the image formats. Currently, two formats are support
 ### Metadata Types
 
 The Metadata is the additional information that you have describing the images. This can be anything from the header of images to an additional file, or additional files per image
--No Metadata - You have no additional information.
--[VXL KRT Perspective Cameras (single file per image)](vxl-krt-format)
--[CLIF Format Metadata (single file per image)](clif-metadata-format)
--[Arducopter GPS Metadata (single file)](arducopter-metadata-format)
--[AngelFire Metadata (single file per image)](angelfire-metadata-format)
+- No Metadata - You have no additional information.
+- [VXL KRT Perspective Cameras (single file per image)](vxl-krt-format)
+- [CLIF Format Metadata (single file per image)](clif-metadata-format)
+- [Arducopter GPS Metadata (single file)](arducopter-metadata-format)
+- [AngelFire Metadata (single file per image)](angelfire-metadata-format)
 
 All Metadata parsers initialize cameras at the corresponding coordinates pointing straight down. Orientation information is not used if supplied except in the VXL KRT case. No Metadata cameras default to GPS 0,0,0 and point straight down.
 
