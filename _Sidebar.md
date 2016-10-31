@@ -4,7 +4,8 @@
     * [Starting](Starting-Voxel-Globe)
 * [Tutorials](Tutorials)
 * [File Formats](File-Formats)
+* [FAQ](Frequently-Asked-Questions)
 
 ---
 
-* Developer
+* [Developers](Development)
