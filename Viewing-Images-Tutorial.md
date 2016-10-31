@@ -1,3 +1,5 @@
+## Viewing Images
+
 Viewing the images and cameras can be accomplished using the "Image View" application. Viewing the cameras can be accomplished using the Tie Point Creator application. Creating tie points is covered [here](tiepoint-tutorial)
 
 Select the "Image View" link. Clicking the <img src="./images/imageicon.png" width="20" height="20"/> icon opens and closes the "Image Set" selection slide out.
@@ -18,6 +20,8 @@ This canvas easily handles images of any size, allowing you to use mouse wheel t
 You can increase the number of images you are viewing by increasing the Display setting in the bottom left, up to 8 Images Per Page. Clicking Next Page and Previous Page allows you to view the rest of the images.
 
 ---
+
+## Viewing Camera
 
 To view the cameras, return to the Home page and select the "Tie Point Creator"
 
