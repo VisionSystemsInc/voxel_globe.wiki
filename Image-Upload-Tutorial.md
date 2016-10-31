@@ -23,7 +23,7 @@ The Metadata is the additional information that you have describing the images. 
 
 All Metadata parsers initialize cameras at the corresponding coordinates pointing straight down. Orientation information is not used if supplied except in the VXL KRT case. No Metadata cameras default to GPS 0,0,0 and point straight down.
 
-Since the association between metadata and payload data is not always straight forward, and since there may always be some additional metadata that is needed, a `ingest_voxel_globe.json` file can also be uploaded that contains additional information [described here](ingest_voxel_globe-json)
+Since the association between metadata and payload data is not always straight forward, and since there may always be some additional metadata that is needed, a `ingest_voxel_globe.json` file can also be uploaded that contains additional information [described here](ingest_voxel_globe.json)
 
 ---
 
