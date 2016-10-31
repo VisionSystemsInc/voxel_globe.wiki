@@ -11,16 +11,18 @@
 1. How can I run "just" without the ./? How can I get tab completion working on `just`?
     - There is a convenient `.just` script that will add `just` to your path and add tab completion. "Just" 
 
-        source .just
+            source .just
 
-    or
+    - or
 
-        . .just
+            . .just
 
-   *Note*: All documentation will assume you either know to add `./` or have *just* in your path, and will read `just` instead of `./just` for all *just* command
+   *Note*: All documentation will assume you don't have *just* in your path, and will read `./just` instead of `just` for all *just* command. If you source `.just` you can freely start ignoring the `./` notation.
 
 1. What all can `just` do?
-    - Run `just help` to get a short list of help available. Also see [here](Just-Commands) for a listing
+    - Run `./just help` to get a short list of help available. Also see [here](Just-Commands) for a listing
+1. How to I checkout the latest/a specific version of VoxelGlobe?
+    - Please see [here](Updating-VoxelGlobe)
 
 # Client
 
