@@ -1,3 +1,5 @@
+There are various file types supported and used in Voxel Globe. These include:
+
 # Payload data
 
 - [CLIF](CLIF-Payload-Format)
