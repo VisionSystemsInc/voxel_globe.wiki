@@ -6,6 +6,8 @@
 4. `./just install`
 5. `./just start`
 
+See [here](Updating-VoxelGlobe) for instruction the version of VoxelGlobe on an already installed setup.
+
 # Supported Operating Systems
 
 Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of the algorithms require GPU support, and currently GPU is only supported in Linux. Windows GPU support will probably never be added due to numerous issues (such as [celery](http://docs.celeryproject.org/en/master/whatsnew-4.0.html#removed-features), and GPU Passthrough limiatation). Unless technology changes, Windows and Mac will not support GPU use. When VoxelGlobe runs in Windows/Mac, it will default to CPU when possible, and fail when it needs CUDA.
