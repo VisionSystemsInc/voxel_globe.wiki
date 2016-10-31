@@ -22,7 +22,7 @@ This tutorial can also use the Downtown Providence data ([images](https://vsi-ri
 1. [Viewing Images and Visualizing Cameras](Viewing-Images-Tutorial) (Optional)
 1. [Building a Voxel World](Build-Voxel-World-Tutorial)
 1. [Ordering a Point Cloud](Order-Point-Cloud-Tutorial)
-1. [Viewing a Point Cloud](https://github.com/VisionSystemsInc/voxel_globe/wiki/Point-Cloud-Viewer) (Optional)
+1. [Viewing a Point Cloud](Point-Cloud-Viewer-Tutorial) (Optional)
 1. [Error Analysis](Error-Analysis-Tutorial) (Optional)
 
 # No Metadata
