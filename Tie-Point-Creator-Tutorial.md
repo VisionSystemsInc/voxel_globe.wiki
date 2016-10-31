@@ -1,6 +1,6 @@
 Once you have ingested [control point](Control-Point-Upload-Tutorial) and [images](Image-Upload-Tutorial), you are able to create tie points. A tie point is the 2D pixel location in a specific image that is associated with a 3D control point. We create these points using the "Tie Point Creator" app.
 
-Start by loading an image set, [Providence](Viewing-Images-Tutorial). Next, click the <img src="./images/globe.png" width="20" height="20"/> icon to list all available control points. Select the check boxes to enable the controls you plan on using.
+Start by [loading an image set](Viewing-Images-Tutorial), Providence. Next, click the <img src="./images/globe.png" width="20" height="20"/> icon to list all available control points. Select the check boxes to enable the controls you plan on using.
 
 [[images/tiepoint_creator_select2.png]]
 
