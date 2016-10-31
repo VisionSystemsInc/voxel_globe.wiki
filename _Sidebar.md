@@ -1,3 +1,3 @@
-[Home](Home)
-[Tutorials](Tutorials)
-[File Formats](File-Formats)
+* [Home](Home)
+* [Tutorials](Tutorials)
+* [File Formats](File-Formats)
