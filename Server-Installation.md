@@ -41,17 +41,13 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
     1. Install git-lfs
         - For Debian operating systems (Ubuntu, Mint, etc...) run
 
-            ```
-            curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
-            apt-get install git-lfs
-            ```
+                curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
+                apt-get install git-lfs
 
         - For Fedora operating systems (RHEL, CentOS, etc...) run
 
-            ```
-            curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.rpm.sh | sudo bash
-            yum install git-lfs
-            ```
+                curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.rpm.sh | sudo bash
+                yum install git-lfs
 
         - If for any reason this does not work, you do not have root, or you are using another operating system, just go  [here](https://github.com/github/git-lfs/releases) and download the latest Linux AMD64 package. Untar the `git-lfs` executable and put it in your path (or run `install.sh` if you do have root).
     2. Run `sudo git lfs install` once, **or** `git lfs install` for every non-root user you want git checkout to work for (probably just your user account).
