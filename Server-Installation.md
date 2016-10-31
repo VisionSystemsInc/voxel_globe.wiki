@@ -6,11 +6,11 @@
 4. `./just install`
 5. `./just start`
 
-See [here](Updating-VoxelGlobe) for instruction the version of VoxelGlobe on an already installed setup.
+You should only ever run `./just install` once. See [here](Updating-VoxelGlobe) for instructions on how to upgrade to the latest version of VoxelGlobe.
 
 # Supported Operating Systems
 
-Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of the algorithms require GPU support, and currently GPU is only supported in Linux. Windows GPU support will probably never be added due to numerous issues (such as [celery](http://docs.celeryproject.org/en/master/whatsnew-4.0.html#removed-features), and GPU Passthrough limiatation). Unless technology changes, Windows and Mac will not support GPU use. When VoxelGlobe runs in Windows/Mac, it will default to CPU when possible, and fail when it needs CUDA.
+Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of the algorithms require GPU support, and currently GPU is only supported in Linux. Windows GPU support will probably never be added due to numerous issues (such as [celery](http://docs.celeryproject.org/en/master/whatsnew-4.0.html#removed-features), and GPU Passthrough limitations). Unless technology changes, Windows and Mac will not support GPU use. When VoxelGlobe runs in Windows/Mac, it will default to CPU when possible, and fail when it needs CUDA.
 
 ## Requirements
 
@@ -36,7 +36,8 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
             - [A PPA](http://www.webupd8.org/2016/06/how-to-install-latest-nvidia-drivers-in.html)
 2. [Docker](https://docs.docker.com/engine/installation/)
 3. [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-4. [Git-LFS](https://github.com/github/git-lfs/wiki/Installation)
+4. [Nvidia-Docker](https://github.com/NVIDIA/nvidia-docker#quick-start)
+5. [Git-LFS](https://github.com/github/git-lfs/wiki/Installation)
     1. Install git-lfs
         - For Debian operating systems (Ubuntu, Mint, etc...) run
 
@@ -53,7 +54,6 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
             ```
 
         - If for any reason this does not work, you do not have root, or you are using another operating system, just go  [here](https://github.com/github/git-lfs/releases) and download the latest Linux AMD64 package. Untar the `git-lfs` executable and put it in your path (or run `install.sh` if you do have root).
-
     2. Run `sudo git lfs install` once, **or** `git lfs install` for every non-root user you want git checkout to work for (probably just your user account).
 
 ### Mac
