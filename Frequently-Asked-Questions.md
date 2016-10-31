@@ -1,0 +1,28 @@
+# General
+1. What is VoxelGlobe?
+    - VoxelGlobe is a suite of [VSI](http://visionsystemsinc.com/) algorithms wrapped in a web server and deployed using dockers to easily use anywhere. All pages are accessible by an HTML 5 compliant web browser, with the latest Firefox being the focus of support. There are two parts to VoxelGlobe, the server where the algorithms run, and the client interface, running in the web browser
+
+# Server
+
+1. How do I start up the VoxelGlobe Server?
+    - [Install](Server-Installation) and then [start](Starting-Voxel-Globe) VoxelGlobe
+1. How do I manage all the pieces of the VoxelGlobe server?
+    - There are many moving piece to VoxelGlobe that get very complicated very quickly. To hide all these detail and make things easy, there is a command called `just` in the root of the git repo, typically run by `./just` since it won't be in your path
+1. How can I run "just" without the ./? How can I get tab completion working on `just`?
+    - There is a convenient `.just` script that will add `just` to your path and add tab completion. "Just" 
+
+        source .just
+
+    or
+
+        . .just
+
+   *Note*: All documentation will assume you either know to add `./` or have *just* in your path, and will read `just` instead of `./just` for all *just* command
+
+1. What all can `just` do?
+    - Run `just help` to get a short list of help available. Also see [here](Just-Commands) for a listing
+
+# Client
+
+1. How do I use VoxelGlobe?
+    - Please refer to the comprehensive [tutorials](Tutorials) for help.
