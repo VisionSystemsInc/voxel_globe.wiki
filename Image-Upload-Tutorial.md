@@ -63,4 +63,4 @@ Clicking the Tasks link on the top right should reveal the upload status. giving
 
 [[images/Screenshot from 2016-10-27 20-12-06.png]]
 
-Once the task has turned Green with Success, try the [Image Viewing](Tutorial-Viewing-Images) Tutorial to see the uploaded images.
+Once the task has turned Green with Success, try the [Image Viewing](Viewing-Images-Tutorial) Tutorial to see the uploaded images.
