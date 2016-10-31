@@ -1,6 +1,6 @@
 ## Viewing Images
 
-Viewing the images and cameras can be accomplished using the "Image View" application. Viewing the cameras can be accomplished using the Tie Point Creator application. Creating tie points is covered [here](tiepoint-tutorial)
+Viewing the images and cameras can be accomplished using the "Image View" application. Viewing the cameras can be accomplished using the Tie Point Creator application. Creating tie points is covered [here](Tie-Point-Creator-Tutorial)
 
 Select the "Image View" link. Clicking the <img src="./images/imageicon.png" width="20" height="20"/> icon opens and closes the "Image Set" selection slide out.
 
