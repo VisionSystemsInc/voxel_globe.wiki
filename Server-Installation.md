@@ -1,6 +1,6 @@
 # TL;DR
 
-1. Install Docker, git, and git-lfs (and nvidia drivers in Linux)
+1. Install Docker, git, and git-lfs (and Nvidia drivers and nvidia-docker in Linux)
 2. `git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git`
 3. `cd voxel_globe`
 4. `./just install`
