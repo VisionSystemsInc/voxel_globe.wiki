@@ -79,27 +79,21 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
 
 - The easiest way to clone is to
 
-```
-git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git
-```
+        git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git
 
 - The quickest way to clone is to
 
-```
-GIT_LFS_SKIP_SMUDGE=1 git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git
-cd voxel_globe
-git lfs pull
-```
+        GIT_LFS_SKIP_SMUDGE=1 git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git
+        cd voxel_globe
+        git lfs pull
 
-If you are not set up to do ssh checkout (on github and bitbucket), you can switch the submodules over to http
+- If you are not set up to do ssh checkout (on github and bitbucket), you can switch the submodules over to http
 
-```
-git clone http://github.com/visionsystemsinc/voxel_globe.git
-cd voxel_globe
-./just http-submodules
-git submodule init
-git submodule update
-```
+        git clone http://github.com/visionsystemsinc/voxel_globe.git
+        cd voxel_globe
+        ./just http-submodules
+        git submodule init
+        git submodule update
 
 ## Setup
 
