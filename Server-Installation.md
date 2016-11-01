@@ -22,13 +22,13 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
         2. Choose the Nvidia drivers and wait for them to be installed
         3. Reboot the computer
     2. Other - You generally have a number of ways you can install Nvidia drivers in Linux
-        1. Install the Nvidia driver for your card by searching [Nvidia](http://www.nvidia.com/Download/index.aspx?lang=en-us), download driver and run the installer.
         2. Install the CUDA repo and use your package manager to install cuda
             1. Go [here](https://developer.nvidia.com/cuda-downloads)
             2. Select Linux, x86_64, your Operating System or closest equivalent, OS Version, then download the rpm(network) file (local options will work too, but not covered here)
             3. `sudo yum install cuda-repo-rhel7-8.0.44-1.x86_64.rpm`
             4. Install the [EPEL Repo](https://support.rackspace.com/how-to/install-epel-and-additional-repositories-on-centos-and-red-hat/)
             5. `sudo yum install cuda`
+        1. Install the Nvidia driver for your card by searching [Nvidia](http://www.nvidia.com/Download/index.aspx?lang=en-us), download driver and run the installer.
         3. Install the CUDA repo and use your package manager to install **just** the nvidia driver (untested)
             1. Same as above, but instead of `sudo yum install cuda` try `yum install nvidia-kmod.x86_64 xorg-x11-drv-nvidia.x86_64 xorg-x11-drv-nvidia-gl.x86_64 xorg-x11-drv-nvidia-libs.x86_64`
         4. Ubuntu (Not tested)
