@@ -22,14 +22,33 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
         2. Choose the Nvidia drivers and wait for them to be installed
         3. Reboot the computer
     2. Other - You generally have a number of ways you can install Nvidia drivers in Linux
-        2. Install the CUDA repo and use your package manager to install cuda
+        1. Install the CUDA repo and use your package manager to install cuda
             1. Go [here](https://developer.nvidia.com/cuda-downloads)
             2. Select Linux, x86_64, your Operating System or closest equivalent, OS Version, then download the rpm(network) file (local options will work too, but not covered here)
             3. `sudo yum install cuda-repo-rhel7-8.0.44-1.x86_64.rpm`
             4. Install the [EPEL Repo](https://support.rackspace.com/how-to/install-epel-and-additional-repositories-on-centos-and-red-hat/)
             5. `sudo yum install cuda`
-        1. Install the Nvidia driver for your card by searching [Nvidia](http://www.nvidia.com/Download/index.aspx?lang=en-us), download driver and run the installer.
-        3. Install the CUDA repo and use your package manager to install **just** the nvidia driver (untested)
+        1. **Alternative method:** Install the Nvidia driver for your card from the Nvidia site
+            1. Start be by searching [Nvidia](http://www.nvidia.com/Download/index.aspx?lang=en-us) 
+            2. For example, if you have a GTX 880M, choose
+                - Product Type: GeForce
+                - Product Series: GeForce 800M Series (Notebook)
+                - Product: GeForce GTX 880M
+                - Operating System: Linux 64-bit
+                - Language: English (US)
+            3. Click "Search"
+            4. The most recent version of the driver will show up (you have to go [here](http://www.nvidia.com/object/linux-amd64-display-archive.html) to pick an arbitrary version of the driver
+            5. Download the driver, for example, [this is version 367.57](http://us.download.nvidia.com/XFree86/Linux-x86_64/367.57/NVIDIA-Linux-x86_64-367.57.run)
+            6. Open up a terminal, and `cd` into the directory where your downloaded the file. Often, this is your "Download" folder, so
+
+                    cd ~/Downloads
+
+            7. Run the installer. For version 367.57, this looks like
+
+                    bash ./NVIDIA-Linux-x86_64-367.57.run
+
+            8. Follow the onscreen instructions, and the drivers should install
+        1. **Alternative method:** Install the CUDA repo and use your package manager to install **just** the nvidia driver (untested)
             1. Same as above, but instead of `sudo yum install cuda` try `yum install nvidia-kmod.x86_64 xorg-x11-drv-nvidia.x86_64 xorg-x11-drv-nvidia-gl.x86_64 xorg-x11-drv-nvidia-libs.x86_64`
         4. Ubuntu (Not tested)
             - [Ubuntu Community Instructions](https://help.ubuntu.com/community/BinaryDriverHowto/Nvidia#Installation)
