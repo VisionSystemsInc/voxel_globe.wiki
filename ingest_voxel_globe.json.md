@@ -2,7 +2,7 @@
 
 Dataset ingestion of numerous formats often leads to holes in important information. For example, the VXL KRT format does not store the origin of the coordinate system for all the cameras.
 
-Another difficult problem is determining which metadata file goes with which payload data. This is further complicated when one metadata goes with multiple payload data files, or vice versa. When automatic matching fails, `ingest_voxel_globe.json can` fill in the gaps. An example of that is [payload data/metadata matching](payload_metadata_matching).
+Another difficult problem is determining which metadata file goes with which payload data. This is further complicated when one metadata goes with multiple payload data files, or vice versa. When automatic matching fails, `ingest_voxel_globe.json can` fill in the gaps. An example of that is [payload data/metadata matching](Payload-Metadata-Matching).
 
 The `ingest_voxel_globe.json` format is very young and likely to change over the next few years. Backwards compatibility will be attempted when possible, but is not guaranteed.
 
