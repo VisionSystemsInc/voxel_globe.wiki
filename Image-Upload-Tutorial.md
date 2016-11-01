@@ -18,7 +18,7 @@ The Metadata is the additional information that you have describing the images. 
 - No Metadata - You have no additional information.
 - [VXL KRT Perspective Cameras (single file per image)](vxl-krt-format)
 - [CLIF Format Metadata (single file per image)](clif-metadata-format)
-- [Arducopter GPS Metadata (single file)](arducopter-metadata-format)
+- [Arducopter GPS Metadata (single file)](nga-arducopter-metadata-format)
 - [AngelFire Metadata (single file per image)](angelfire-metadata-format)
 
 All Metadata parsers initialize cameras at the corresponding coordinates pointing straight down. Orientation information is not used if supplied except in the VXL KRT case. No Metadata cameras default to GPS 0,0,0 and point straight down.
