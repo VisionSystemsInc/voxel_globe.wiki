@@ -2,7 +2,7 @@ There are a number of parts to Setting up a VoxelGlobe server
 
 - [Installing](Server-Installation)
 - [Starting](Starting-Voxel-Globe)
-- Setup and Configuration - Coming soon
+- [Setup and Configuration](Server-Configuration)
 - [Managing VoxelGlobe](Just-Commands) - All details in managing the VoxelGlobe server are wrapped up in the `just` command.
 - [Network setup](Network-Setup)
 - [SSL Certificates](Getting-an-SSL-Certificate) - You have your choice of using your own officially signed cert or the built in support for Let's Encrypt. Using a self-signed cert or CA requires you to add that to your own web browser (not covered). *Note*: Let's Encrypt requires:
