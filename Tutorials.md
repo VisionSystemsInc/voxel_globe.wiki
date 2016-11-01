@@ -10,6 +10,7 @@ Building a Voxel World and Visualizing given images and KRT Cameras. This tutori
 1. [Ordering a Point Cloud](Order-Point-Cloud-Tutorial)
 1. [Viewing a Point Cloud](Point-Cloud-Viewer-Tutorial) (Optional)
 1. [Error Analysis](Error-Analysis-Tutorial) (Optional)
+1. [Download data](Download) (Optional)
 
 # Building a world with partial metadata (GPS Only)
 
@@ -24,6 +25,7 @@ This tutorial can also use the Downtown Providence data ([images](https://vsi-ri
 1. [Ordering a Point Cloud](Order-Point-Cloud-Tutorial)
 1. [Viewing a Point Cloud](Point-Cloud-Viewer-Tutorial) (Optional)
 1. [Error Analysis](Error-Analysis-Tutorial) (Optional)
+1. [Download data](Download) (Optional)
 
 # No Metadata
 
