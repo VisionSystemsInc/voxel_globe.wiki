@@ -1,1 +1,5 @@
 - [Creating a new Django App](Creating-a-New-Django-App)
+- [Debugging Voxel Globe](Debugging-Voxel-Globe-(Developer))
+- [Dev Troubleshooting](Development-Troubleshooting)
+- [Read only server](Readonly-Demo-of-Voxel-Globe) I'm not even sure if this can be done
+- [Upgrading VoxelGlobe Dependencies](Upgrading)
