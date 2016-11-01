@@ -6,6 +6,6 @@ There are two apps for determining the model error, "Georegistration Error Analy
 
 ## Modeling Error Analysis
 
-"Modeling Error Analysis" is good for determining the modeling error. Unlike the "Georegistration Error Analysis," this uses a single DEM for determining the error. After creating [control points](Control-Point-Upload-Tutorial) and DEM [tie points](Tie-Point-Creator-Tutorial) using the "Tie Point Creator" on a Height Map, start by selecting "Modeling Error Analysis." Next, select the DEM to use. Again, all tie points associated with control points are found, and used to calculate the modeling error. The task results will show up on your Tasks menu in the top right when the error calculations are finished.
+"Modeling Error Analysis" is good for determining the modeling error. Unlike the "Georegistration Error Analysis," this uses a single [DEM](DEM-Tutorial) for determining the error. After creating [control points](Control-Point-Upload-Tutorial) and DEM [tie points](Tie-Point-Creator-Tutorial) using the "Tie Point Creator" on a Height Map, start by selecting "Modeling Error Analysis." Next, select the DEM to use. Again, all tie points associated with control points are found, and used to calculate the modeling error. The task results will show up on your Tasks menu in the top right when the error calculations are finished.
 
 Both of these error analysis should occur within seconds of starting.
