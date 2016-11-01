@@ -8,7 +8,7 @@ There are various file types supported and used in Voxel Globe. These include:
 # Metadata
 
 - [Angel Fire](Angelfire-Metadata-Format)
-- [Arducopter GPS](NGA-Arducopter-Format)
+- [Arducopter GPS](nga-arducopter-metadata-format)
 - [CLIF](CLIF-Metadata-Format)
 - [JPEG EXIF](Jpeg-Exif)
 - [VXL KRT](Vxl-Krt-Format)
