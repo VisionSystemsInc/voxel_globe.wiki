@@ -16,7 +16,7 @@ This is a normal warning for the unsigned certificate used. Click “Advanced" a
 
 ## Logging in to VoxelGlobe
 
-The link https://localhost/ will automatically route you to a login page. All content on VoxelGlobe is SSL encrypted and password protected, including your session information and images.
+The link [https://localhost/](https://localhost/) will automatically route you to a login page. All content on VoxelGlobe is SSL encrypted and password protected, including your session information and images.
 
 [[images/login.png]]
 
