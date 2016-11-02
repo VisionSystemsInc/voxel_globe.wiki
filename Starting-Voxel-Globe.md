@@ -16,11 +16,11 @@ This is a normal warning for the unsigned certificate used. Click “Advanced" a
 
 ## Logging in to VoxelGlobe
 
-The link [https://localhost/](https://localhost/) will automatically route you to a login page. All content on VoxelGlobe is SSL encrypted and password protected, including your session information and images.
+The link [https://localhost/](https://localhost/) (with the default username `vip` and password `vip`) will automatically route you to a login page. All content on VoxelGlobe is SSL encrypted and password protected, including your session information and images.
 
 [[images/login.png]]
 
-The default username and password are `vip`. (See [here](Just-Commands#passwords) change the username and password)
+While the default username and password are `vip`, the logins can be [changed](Just-Commands#passwords).
 
 ##Main Page
 
