@@ -17,11 +17,11 @@ Using some a priori knowledge, you can change any of the values and update the b
 Next, set the voxel size to approximate GSD. 
 
 The defaults will work for Providence
-- South - `-200 meters`
-- West - `-50 meters`
+- South - `-300 meters`
+- West - `-250 meters`
 - Bottom - `-100 meters`
-- North - `200 meters`
-- East - `350 meters`
+- North - `500 meters`
+- East - `450 meters`
 - Top - `100 meters`
 - Voxel Size - `0.5 meters`
 
