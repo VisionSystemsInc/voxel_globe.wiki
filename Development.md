@@ -1,4 +1,5 @@
 - [Creating a new Django App](Creating-a-New-Django-App)
+    - [Creating status results for a celery task](celery-task-status)
 - [Debugging Voxel Globe](Debugging-Voxel-Globe-(Developer))
 - [Dev Troubleshooting](Development-Troubleshooting)
 - [Read only server](Readonly-Demo-of-Voxel-Globe) I'm not even sure if this can be done
