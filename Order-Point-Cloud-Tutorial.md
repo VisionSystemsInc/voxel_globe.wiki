@@ -1,8 +1,10 @@
+# Generate a Point Cloud
+
 Once a voxel world has been generated, the voxel world can be processed into a point cloud for viewing. To start, click "Order Point Cloud" to begin an order. 
 
 Select your voxel world you want to generate a point cloud, and choose a threshold between 0 and 1. A threshold of 0.7 means "Draw points for voxels that have a 70% probability of being a surface." Depending on the quality of the cameras and images, values from 0.3 to 0.7 are typical. Click order to start the point cloud generation.
 
----
+# Generate a Point Cloud with Error Statistics
 
 A second type of point cloud can be ordered, "Order Point Cloud with LE/CE", which uses the images and cameras to calculate LE/CE statistics for every point in the voxel world.
 
