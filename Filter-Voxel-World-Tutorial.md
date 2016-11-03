@@ -1,4 +1,4 @@
-Due to how the voxel world algorithm, there are two typical sources of stray voxels:
+Due to how the voxel world algorithm works, there are two typical sources of stray voxels:
 - A large amount of voxels will appear around the perimeter of the world.
 - Noise voxels can appear in the middle of the air. 
 
