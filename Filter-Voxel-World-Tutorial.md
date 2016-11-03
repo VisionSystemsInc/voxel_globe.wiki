@@ -6,7 +6,7 @@ Due to how the voxel world algorithm works, there are two typical sources of str
 
 If the voxel world is too small for the images used, there is a high probability of a wall of voxels forming around the outer perimeter, similar to:
 
-[[images/point_cloud_noise.png]]
+[[images/point_cloud_wall.gif]]
 
 This is caused by rays intersecting on the perimeter of the voxel world, instead of the ground outside the bounds of the voxel world. The solution to mitigate this is to enlarge the bounding box when [building a voxel world](Build-Voxel-World-Tutorial).
 
