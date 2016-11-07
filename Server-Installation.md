@@ -161,7 +161,7 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
 
 - If you are not set up to do ssh checkout (on github and bitbucket), you can switch the submodules over to http
 
-        git clone http://github.com/visionsystemsinc/voxel_globe.git
+        git clone https://github.com/visionsystemsinc/voxel_globe.git
         cd voxel_globe
         ./just http-submodules
         git submodule init
