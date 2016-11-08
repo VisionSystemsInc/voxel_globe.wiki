@@ -4,3 +4,4 @@
 - [Dev Troubleshooting](Development-Troubleshooting)
 - [Read only server](Readonly-Demo-of-Voxel-Globe) I'm not even sure if this can be done
 - [Upgrading VoxelGlobe Dependencies](Upgrading)
+- [Releasing and handling multiple forks and branches](Releasing)
