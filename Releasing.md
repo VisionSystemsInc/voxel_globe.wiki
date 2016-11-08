@@ -9,8 +9,8 @@ While there is only one [master branch/main fork](https://github.com/VisionSyste
 - `master` - This is the main branch that should be identical between all forks. This practice give you a common anchor between all forkes
 - `{my branch name}` - This represents your project branch. After everything has been merged, it should only have one line in `conf/vip.env` different between `master`
 - `{my branch name}_release` - This is a released version of the `{my branch name}` branch. It can have many other differences that are never intended to be merged back in, such as changing titles, the main page, headers, etc...
-- `{my branch name}`_merge - Throw away branch for prepping `{my branch name}` to be merged back into master. It changes that one line back so that a merge does not break `master` and make it point to a different `.env` file.
-- `{my branch name}`_merged - Throw away branch for creating a PR. It should contain one commit to merge into master. 
+- `{my branch name}_merge` - Throw away branch for prepping `{my branch name}` to be merged back into master. It changes that one line back so that a merge does not break `master` and make it point to a different `.env` file.
+- `{my branch name}_merged` - Throw away branch for creating a PR. It should contain one commit to merge into master. 
 
 # Syncing forks
 
@@ -38,7 +38,7 @@ When you are ready to merge changes back into master, you want to merge everythi
 1. `./just choose-release`, and choose `vsi.env` from the list
 1. (For a proper PR) `git merge --no-ff --squash {my branch name}_merged`
 1. (For a proper PR) `git push origin {my branch name}_merged`
-1. (For a proper PR) Fill out a PR to merge {my branch name}_merged in master, and merge
+1. (For a proper PR) Fill out a PR to merge `{my branch name}_merged` in `master`, and merge
 1. (For a manual Merge) `git merge --no-ff --squash master`
 
 The squash merge is necessary to break the tracking on `conf/vip.env`. If this isn't done right, when you [update your project branch](#updating-your-project-branch), it will revert to the `master` state which would be bad.
