@@ -36,10 +36,15 @@ When you are ready to merge changes back into master, you want to merge everythi
 1. `git checkout {my branch name}`
 1. `git checkout -b {my branch name}_merge`
 1. `./just choose-release`, and choose `vsi.env` from the list
-1. (For a proper PR) `git merge --no-ff --squash {my branch name}_merged`
+1. `git submodule sync`
+1. `git commit`
+1. `git checkout master`
+1. (For a proper PR) `git checkout -b {my branch name}_merged`
+1. `git merge --squash {my branch name}_merge`
+1. `git commit`
 1. (For a proper PR) `git push origin {my branch name}_merged`
 1. (For a proper PR) Fill out a PR to merge `{my branch name}_merged` in `master`, and merge
-1. (For a manual Merge) `git merge --no-ff --squash master`
+1. (For a manual Merge) `git push origin master`
 
 The squash merge is necessary to break the tracking on `conf/vip.env`. If this isn't done right, when you [update your project branch](#updating-your-project-branch), it will revert to the `master` state which would be bad.
 
