@@ -15,6 +15,10 @@ When running `./just runserver`, only django assets are available to download at
 
 Remember, when the URL is different, this counts as a different login for Django. You will need to log in manually on that url in addition to the `runserver` url, for everything to work.
 
+#### Example
+
+    export VIP_IMAGE_SERVER_DIFFERENT=1 
+
 # Other parameters
 
 # Special parameters
