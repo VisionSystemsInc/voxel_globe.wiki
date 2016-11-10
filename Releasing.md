@@ -31,12 +31,11 @@ Now you have a new branch with the one difference
 
 When you are ready to merge changes back into master, you want to merge everything except that one line back into master. To do this:
 
-1. (For a proper PR) `git checkout master`
-1. (For a proper PR) `git checkout -b {my branch name}_merged`
 1. `git checkout {my branch name}`
 1. `git checkout -b {my branch name}_merge`
+1. `./just build push`
 1. `./just choose-release`, and choose `vsi.env` from the list
-1. `git submodule sync`
+1. `./just public-release`
 1. `git commit`
 1. `git checkout master`
 1. (For a proper PR) `git checkout -b {my branch name}_merged`
