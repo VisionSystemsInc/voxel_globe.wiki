@@ -3,8 +3,8 @@
 1. Install Docker, git, and git-lfs (and Nvidia drivers and nvidia-docker in Linux)
 2. `git clone --recursive git@github.com:visionsystemsinc/voxel_globe.git`
 3. `cd voxel_globe`
-4. `./.just install`
-5. `./.just start`
+4. `./just install`
+5. `./just start`
 
 You should only ever run `./just install` once. See [here](Updating-VoxelGlobe) for instructions on how to upgrade to the latest version of VoxelGlobe.
 
