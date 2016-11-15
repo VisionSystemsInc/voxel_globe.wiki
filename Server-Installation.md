@@ -83,7 +83,7 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
 1. [Docker](https://docs.docker.com/engine/installation/) - Install using Docker's instructions
     - Make sure your username has `docker` group permissions by running `id {username}`. You should see `groups=` followed by a number of groups, one of which says `999(docker)` (where the number may be different) in the output. If you do NOT see docker, see [here](https://docs.docker.com/engine/installation/linux/centos/#/create-a-docker-group) and try `id {username}` again. Once you are logged out and log in again, *hello-world* should work now.
     - Do not forget to run set docker to start on boot. The instructions for your UsuaOS have a "Start the docker daemon at boot" or "Starting Docker" section. [Older versions of Ubuntu](https://docs.docker.com/engine/admin/systemd/#custom-docker-daemon-options) may be more tedious.
-    - To *hello-world* test, run `docker run -it --rm hellow-world` and you should see:
+    - To *hello-world* test, run `docker run -it --rm hello-world` and you should see:
 
             Hello from Docker!
             This message shows that your installation appears to be working correctly.
