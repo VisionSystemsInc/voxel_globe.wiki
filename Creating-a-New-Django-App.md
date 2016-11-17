@@ -6,7 +6,7 @@ Here is how to create a new app with a form, with an endpoint to handle the form
 
 1. `./just manage startapp {app_name}`
 1. Edit `voxel_globe/vip/urls.py`, add a new `url` to the `urlpatterns` tuple
-1. Add the order url entry
+1. Add the url entry
 
     ```python
     url(r'^apps/{app_name}/', 
@@ -75,7 +75,7 @@ Here is how to create a new app with a form, with an endpoint to handle the form
 
 Here is an example form just to give you an idea
 
-1. Create and edit `voxel_globe/{app_name}/forms.py` to add the order form, for example
+1. Create and edit `voxel_globe/{app_name}/forms.py` to add the form, for example
 
   ```python
   from django import forms
@@ -105,7 +105,7 @@ Here is an example form just to give you an idea
     else:
       form = {AppName}Form()
 
-    return render(request, 'order/{app_name}/html/my_form.html',
+    return render(request, '{app_name}/html/my_form.html',
                   {'title': 'Voxel Globe - {App Title here}',
                    'page_title': 'Voxel Globe - {App Page Title here}',
                    'form':form, 'task_menu_auto_open': auto_open})
@@ -152,45 +152,55 @@ Here is an example form just to give you an idea
         url(r'^$', views.{my_form}, name='{my_form_name}'),
     ```
 
-## Adding an order status page
+## Adding a status page
 
-#TODO This section is not right yet
+By default, all tasks use `voxel_globe/task/templates/task/html/{app_name}_tasks_{task_name}.html` for status, and if that does not exist, it defaults to the `voxel_globe/task/templates/task/html/default_status.html` page. To write a custom status page, create and edit `voxel_globe/task/templates/task/html/{app_name}_tasks_{task_name}.html` to include
+
+```django
+{% extends "main/common_header.html" %}
+{% load staticfiles %}
+```
+
+The following blocks can be defined to have a custom task status
+
+- `task_info` - The Task info display at the top of the status block
+- `failure` - Used when `task.state == "Failure"`
+- `revoked` - Used when `task.state == "Revoked"`
+- `success` - Used when `task.state == "Success"`
+- `task_specific` - Used for all other `task.state`s
+  - If results dictionary contains the keys `index` and `total`, a progress bar is used to show the status
 
 1. Create and edit `voxel_globe/{app_name}/templates/{app_name}/html/order_status.html`, for example
 
     ```django
-    {% extends "main/common_header.html" %}
-    {% load staticfiles %}
+    {% extends "task/html/default_status.html" %}
 
-    {% block includes %}
-    <META http-equiv="refresh" content="5">
+    {% block task_info %}
+    Task ID: {{ task.task_id }}<BR>
     {% endblock %}
 
-    {% block content %}
-    <div id="mainContainer" class="main-content">
-
-    Task ID: {{ task.task_id }}<BR>
-    {% if task.state == "FAILURE" %}
+    {% block failure %}
       State: {{ task.state }}<BR>
       Reason: {{ task.result }}<BR>
-    {% elif task.state == "INITIALIZE" %}
-      State: {{ task.state }}<BR>
-      Stage: {{ task.result.stage }} {{ task.result.i }}/{{task.result.total }}<BR>
-    {% elif task.state == "PRELOADING" %}
-      State: {{ task.state }}<BR>
-      Stage: {{ task.result.stage }} {{ task.result.i }}/{{task.result.total }}<BR>
-    {% elif task.state == "PROCESSING" %}
-      State: {{ task.state }}<BR>
-      Stage: {{ task.result.stage }} {{ task.result.i }}/{{task.result.total }}<BR>
-      {% if task.result.stage == "update" or task.result.stage == "color_update" %}
-      Image: {{ task.result.image }}/{{task.result.images }}
-      {% endif %}
-    {% else %}
-      State: {{ task.state }}<BR>
-      Result: {{ task.result }}<BR>
-    {% endif %}
+    {% endblock %}
 
-    </div>
+    {% block task_specific %}
+      {% if task.state == "INITIALIZE" %}
+        State: {{ task.state }}<BR>
+        Stage: {{ task.result.stage }} {{ task.result.i }}/{{task.result.total }}<BR>
+      {% elif task.state == "PRELOADING" %}
+        State: {{ task.state }}<BR>
+        Stage: {{ task.result.stage }} {{ task.result.i }}/{{task.result.total }}<BR>
+      {% elif task.state == "PROCESSING" %}
+        State: {{ task.state }}<BR>
+        Stage: {{ task.result.stage }} {{ task.result.i }}/{{task.result.total }}<BR>
+        {% if task.result.stage == "update" or task.result.stage == "color_update" %}
+          Image: {{ task.result.image }}/{{task.result.images }}
+        {% endif %}
+      {% else %}
+        State: {{ task.state }}<BR>
+        Result: {{ task.result }}<BR>
+      {% endif %}
     {% endblock %}
     ```
 
