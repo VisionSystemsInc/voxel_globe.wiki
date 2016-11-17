@@ -21,7 +21,7 @@ Here is how to create a new app with a form, with an endpoint to handle the form
     import voxel_globe.{app_name}.views as views
 
     urlpatterns = [
-        url(r'^$', views.my_page, name='my_page'),
+        url(r'^$', views.{my_page}, name='{my_page_name}'),
     ]
     ```
 
@@ -31,13 +31,13 @@ Here is how to create a new app with a form, with an endpoint to handle the form
   from django.shortcuts import render, redirect
   from .forms import {AppName}Form
 
-  def my_page(request):
-    return render(request, 'order/{app_name}/html/my_page.html',
+  def {my_page}(request):
+    return render(request, '{app_name}/html/{my_page}.html',
                   {'title': 'Voxel Globe - {App Title here}',
                    'page_title': 'Voxel Globe - {App Page Title here}'})
   ```
 
-1. Create and edit `voxel_globe/{app_name}/templates/{app_name}/html/my_page.html`
+1. Create and edit `voxel_globe/{app_name}/templates/{app_name}/html/{my_page}.html`
 
   ```django
   {% extends "main/common_header.html" %}
@@ -89,7 +89,7 @@ Here is an example form just to give you an idea
 1. Edit `voxel_globe/{app_name}/views.py`, typically
 
   ```python
-  def my_form(request):
+  def {my_form}(request):
     auto_open = False
 
     if request.method == 'POST':
@@ -101,10 +101,9 @@ Here is an example form just to give you an idea
         image_id = form.data['image']
 
         task = tasks.{task_name}.apply_async(args=(image_id,))
+        auto_open = True
     else:
       form = {AppName}Form()
-
-      auto_open = True
 
     return render(request, 'order/{app_name}/html/my_form.html',
                   {'title': 'Voxel Globe - {App Title here}',
@@ -136,7 +135,7 @@ Here is an example form just to give you an idea
 
   {% block content %}
   <div id="mainContainer" class="main-content">
-    <form action="{% url '{app_name}:make_order' %}" method="post">
+    <form action="{% url '{app_name}:{my_form_name}' %}" method="post">
       {% csrf_token %}
       <table>
       {{ form.as_table }}
@@ -150,7 +149,7 @@ Here is an example form just to give you an idea
 1. Add the new url to `voxel_globe/{app_name}/urls.py`
 
     ```python
-        url(r'^$', views.my_form, name='my_form'),
+        url(r'^$', views.{my_form}, name='{my_form_name}'),
     ```
 
 ## Adding an order status page
