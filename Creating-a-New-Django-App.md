@@ -29,7 +29,6 @@ Here is how to create a new app with a form, with an endpoint to handle the form
 
   ```python
   from django.shortcuts import render, redirect
-  from .forms import {AppName}Form
 
   def {my_page}(request):
     return render(request, '{app_name}/html/{my_page}.html',
