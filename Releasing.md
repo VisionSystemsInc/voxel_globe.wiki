@@ -1,5 +1,7 @@
 Sometimes (for contractual reasons) you need to have a private branch/fork of VoxelGlobe that you merge back and forth between master occasionally. While this can be done using many patterns, I will highlight the suggested pattern that will take care of how to handle this.
 
+At VSI, we have a bitbucket account for private repos, and use github for public repos. This mixture causes a few headaches in terms of submodules, and multiple authentications. For your project, you can configure the entire projects anyway you want using your own `.env` file in `conf`.
+
 #Different branches behavior
 
 While there is only one [master branch/main fork](https://github.com/VisionSystemsInc/voxel_globe/), all forks should keep the master branchs synced. Each projects can work publicly off of master, or privately off of their own branch. To make this all work sometimes there *will* need to be differences between the branches. These differences should be limited to one line in one files, `conf/vip.env`. This one file will specify which `.env` file to use that can contain as many differences as you want. The idea is each project branch has `vip.env` pointing to its `.env` file, and all of the `.env` files are merged into master, but `vip.env` only points to `vsi.env`. Since this is a non-standard thing in git, please follow these directions to keep the repo in a working state.
