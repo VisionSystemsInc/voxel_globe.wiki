@@ -14,7 +14,7 @@ Click the name to see full reference material for the API endpoint.
 
 ## user/
 
-|Type|URL|Description|Responce|
+|Type|URL|Description|Response|
 |---|---|---|---|
 |GET|/user/|Gets the entire user configuration|1|
 |POST|/user/|Sets (and overrides) the entire user information|2|
