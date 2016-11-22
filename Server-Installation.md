@@ -175,6 +175,8 @@ Once you are in the voxel_globe repo dir, simply run
 ./just install
 ```
 
+The install step takes the longest. Once you see vxl is running cmake/building, you can actually [start](#starting) everything. All servers will run without error as long as you don't start processing tasks that need vxl. Once vxl is done building, `./just restart` and everything will be up and running
+
 ## Starting
 
 ```
