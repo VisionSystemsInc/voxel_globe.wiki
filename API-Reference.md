@@ -29,4 +29,4 @@ Click the name to see full reference material for the API endpoint.
 
 #### 2
 
-Nothing
+Empty json object
