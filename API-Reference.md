@@ -19,7 +19,7 @@ Click the name to see full reference material for the API endpoint.
 |GET|/user/|Gets the entire user configuration||1|
 |POST|/user/|Sets (and overrides) the entire user information|application/json<BR>multipart/form-data<BR>application/X-www-form-urlencoded|2|
 |GET|/user/{key}|Gets the value of a single piece of user information||1|
-|POST|/user/{key}|Sets the value of a single piece of user information|application/json2|
+|POST|/user/{key}|Sets the value of a single piece of user information|application/json|2|
 
 ### Response
 
