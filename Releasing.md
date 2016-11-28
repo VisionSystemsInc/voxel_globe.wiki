@@ -35,6 +35,7 @@ When you are ready to merge changes back into master, you want to merge everythi
 
 1. `git checkout {my branch name}`
 1. `git checkout -b {my branch name}_merge`
+1. (Optional) `./just update-docker-base-images`
 1. `./just build push`
 1. `./just choose-release`, and choose `vsi.env` from the list
 1. `./just public-release`
