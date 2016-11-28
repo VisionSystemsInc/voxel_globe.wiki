@@ -172,6 +172,54 @@ Less Preferred
 3. Select the process to attach to
 4. Debug!
 
+### Visual Studios 2015 Method ###
+
+Based off of [this](https://blogs.msdn.microsoft.com/vcblog/2015/04/29/debug-c-code-on-linux-from-visual-studio/)
+
+While [Method 4](#method-4) will work in Windows, you will be limited to using just gdb in tui mode, not the ideal debugger. Visual Studios 2015 has a [plugin](https://blogs.msdn.microsoft.com/vcblog/2015/04/29/debug-c-code-on-linux-from-visual-studio/) that allows debugging over ssh.
+
+#### Install Android Plugin
+
+1.  Install Visual Studio 2015 (I only tested Professional edition)
+    - If it is already installed, go to Control Panel, Select "Programs and Features", scroll down to "Microsoft Visual Studio 2015", right click and choose Change. Adter the window pops up and scans, choose Modify
+1. Under "Cross Platform Mobile Development" turn on "Visual C++ Android Development"
+1. Continue install, restart, whatever is required.
+1. Install [putty, plink, puttygen, and pscp](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)
+
+#### Create shared key
+
+1. `./just start` to start celery/notebook
+1. `./just ssh-keygen`, and then choose the celery container to generate ssh keys
+
+    ```
+$ just ssh-keygen
+1)  vip-celery-0  (32770)
+2)  vip-notebook  (32771)
+    ```
+
+1. Now a gdb_rsa key will appear in the root repo directory
+1. Convert the rsa key to putty format using puttygen, for example `puttygen gdb_rsa` and click "Save Private Key" and save ppk file, say `gdb_rsa.ppk`
+1. Start putty, enter "localhost" for the "Host Name", and the number in parentheses when you ran `just ssh-keygen`, for example for vip-celery-0, the port number would be 32770. (It can be different every time you run VoxelGlobe)
+    - Click the [+] next to SSH on the categories on the left, select "Auth" and in the "Private key file for authorization" choose get gen_rsa key generated above
+    - Alternatively from command prompt, `putty localhost -P {{port number}} -l root -i gdb_rsa.ppk`
+1. Say yes to the fingerprint
+
+#### Create a new project for ssh debugging
+
+Based off of [this](https://msdn.microsoft.com/en-us/library/txcwa2xx.aspx)
+
+1. New Project
+1. Visual C++, Makefile project
+1. Next
+1. Enter the following Build command - `"C:\Program Files\Git\usr\bin\bash.exe" d:\vip\just vxl`
+- Rebuild command - `"C:\Program Files\Git\usr\bin\bash.exe" d:\vip\just vxl-cmake vxl`
+1. Next
+1. Check "Same as debug configuration" on, Next
+
+### Native Debugger using VS Code
+
+**Todo...**
+
 # Printf debugging #
 
 Ideally, printing in a piece of python/C++ code should output to the logs. This is sometimes not direct, trivial, or instant, making debugging difficult. This section goes over each program to explain the caveats
