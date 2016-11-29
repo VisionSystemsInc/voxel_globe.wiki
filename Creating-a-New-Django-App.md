@@ -69,9 +69,9 @@ Here is how to create a new app with a form, with an endpoint to handle the form
 
 1. Optionally, edit `main/templates/main/html/index.html` to include a main-page link to first page of the new app. Something, perhaps, like:
 
-```html
-    <li><a href="{% url '{app_name}:{view}' %}">Application Name</a></li>
-```
+  ```html
+      <li><a href="{% url '{app_name}:{view}' %}">Application Name</a></li>
+  ```
 
 1. Finally, edit `vip/settings.py` and add `voxel_globe.{app_name}` to `INSTALLED_APPS`
 1. Restart the uwsgi and asgi daemon
