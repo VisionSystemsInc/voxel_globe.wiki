@@ -30,6 +30,7 @@ Click the name to see full reference material for the API endpoint.
 |GET|/meta/rest/auto/{type}/{id}/{many_to_many_field}/{m2m_id}/|Gets the specific entry||JSON objects|
 |DELETE|/meta/rest/auto/{type}/{id}/{many_to_many_field}/{m2m_id}/|Removes an entry from the m2m list||JSON objects|
 |OPTIONS|/meta/rest/auto/\*\*\*|All endpoints take an Options request|see [here](http://www.django-rest-framework.org/api-guide/metadata/) for more info|
+
 ### Specifying DRF Content Type
 
 Just add the GET/POST parameter `format`
@@ -37,9 +38,17 @@ Just add the GET/POST parameter `format`
 |Format key|Format|Content Type|
 |---|---|---|
 |`json`|JSON object|application/json|
-|`html`|Pretty HTML output|test/html|
+|`api`|Pretty HTML output|test/html|
 
 See [here](http://www.django-rest-framework.org/api-guide/content-negotiation/) for default render explanation
+
+### Filter 
+
+The [django-filter](http://www.django-rest-framework.org/api-guide/filtering/#djangofilterbackend) and [OrderingFilter](http://www.django-rest-framework.org/api-guide/filtering/#orderingfilter) are installed and configured, 
+
+### Pagination
+
+[Pagination](http://www.django-rest-framework.org/api-guide/pagination/) is turned on (without limits currently) and used the param `page_size`
 
 ## user/
 
