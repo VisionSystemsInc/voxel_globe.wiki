@@ -8,10 +8,10 @@ The latest version of VoxelGlobe is represented by the Docker images at https://
 
 # Updating VoxelGlobe
 
-You must first checkout the latest version of the VoxelGlobe:
+You must first get the latest version of the VoxelGlobe:
 
 ```
-git checkout {remote_name} {branch_name}
+git pull {remote_name} {branch_name}
 ```
 
 Then in a separate command, you need to update the submodules. Assuming you are not a submodule developer, you can simply
