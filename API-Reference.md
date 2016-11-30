@@ -42,13 +42,13 @@ Just add the GET/POST parameter `format`
 
 See [here](http://www.django-rest-framework.org/api-guide/content-negotiation/) for default render explanation
 
-### Filter 
+### Filtering
 
-The [django-filter](http://www.django-rest-framework.org/api-guide/filtering/#djangofilterbackend) and [OrderingFilter](http://www.django-rest-framework.org/api-guide/filtering/#orderingfilter) are installed and configured, 
+The [django-filter](http://www.django-rest-framework.org/api-guide/filtering/#djangofilterbackend) and [OrderingFilter](http://www.django-rest-framework.org/api-guide/filtering/#orderingfilter) are installed and configured
 
 ### Pagination
 
-[Pagination](http://www.django-rest-framework.org/api-guide/pagination/) is turned on (without limits currently) and used the param `page_size`
+[Pagination](http://www.django-rest-framework.org/api-guide/pagination/) is turned on (without limits currently) and uses the param `page_size`
 
 ## user/
 
