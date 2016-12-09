@@ -33,6 +33,12 @@ checkout:
     - git submodule update --init
 ```
 
+Unfortunately, the auto deploy keys are not going to work for multiple repositories (as of 12/9/15)
+- First create an ssh key yourself. 
+- Log into every repo on github/bitbucket and add that ssh key as a deployment key (read only is all you need)
+    - Optionally, you can add this as a user key, but that is less secure
+- On CircleCI, add the ssh private key as a global ssh key. Project Settings -> SSH Permissions -> Add SSH Key, and leave hostname blank
+
 # Git LFS
 
 ```yaml
