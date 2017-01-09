@@ -76,6 +76,34 @@ Here is how to create a new app with a form, with an endpoint to handle the form
 1. Finally, edit `vip/settings.py` and add `voxel_globe.{app_name}` to `INSTALLED_APPS`
 1. Restart the uwsgi and asgi daemon
 
+## Adding Unit Tests
+
+1. Edit `voxel_globe/{app_name}/tests.py` to contain the units tests, typically
+
+```python
+from django.test import TestCase
+from voxel_globe.common_tests import VoxelGlobeTestCase
+#optionally
+from django.urls import reverse
+from voxel_globe.tools.django import partial_reverse
+
+
+class Vip{appname}TestCase(VoxelGlobeTestCase):
+  def setUp(self):
+    self.client = self.setupVoxelGlobeTestCase()
+
+  def test_{test_name}(self):
+    r = self.client.post(reverse('{appname}:{view_url_name}'), 
+                         data='{}', #example json data
+                         content_type="application/json")
+
+    r = self.client.post(partial_reverse('{appname}:{view_url_name}')+'{rest_of_partial_url}',
+                         data='77', #example data
+                         content_type="application/json")
+```
+
+See [here](https://docs.djangoproject.com/en/1.10/topics/testing/) for more information on Django unit tests. The test class inherits from [unittest.TestCase](https://docs.python.org/2/library/unittest.html#unittest.TestCase)
+
 ## Adding a page with a form
 
 Here is an example form just to give you an idea
