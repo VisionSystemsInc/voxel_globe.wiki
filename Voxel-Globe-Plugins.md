@@ -10,7 +10,7 @@ The update none is important, or else it will not be an optional submodule.
 
 Simply run
 
-`./plugin enable`
+`./plugins enable`
 
 and follow the prompts
 
@@ -18,7 +18,7 @@ and follow the prompts
 
 Simply run
 
-`./plugin disable`
+`./plugins disable`
 
 and follow the prompts
 
