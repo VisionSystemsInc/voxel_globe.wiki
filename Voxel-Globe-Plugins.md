@@ -14,7 +14,7 @@ Simply run
 
 and follow the prompts
 
-# Enabling a plugin
+# Disabling a plugin
 
 Simply run
 
