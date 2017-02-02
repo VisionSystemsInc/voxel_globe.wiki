@@ -164,6 +164,7 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
         git clone https://github.com/visionsystemsinc/voxel_globe.git
         cd voxel_globe
         ./just https-submodule
+        git submodule sync
         git submodule init
         git submodule update
 
