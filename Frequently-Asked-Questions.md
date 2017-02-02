@@ -24,7 +24,7 @@
 1. How to I checkout the latest/a specific version of VoxelGlobe?
     - Please see [here](Updating-VoxelGlobe)
 1. Why are all the static files returning 404 when using runserver?
-    - I don't know why, but runserver no longer serves static files UNLESS debug is turned on. To turn on Debug, add `export VIP_DEBUG=1` to your `local_vip.env` file
+    - [Runserver no longer serves static files UNLESS debug is turned on](https://docs.djangoproject.com/en/1.10/howto/static-files/#configuring-static-files). To turn on Debug, add `export VIP_DEBUG=1` to your `local_vip.env` file
 
 # Client
 
