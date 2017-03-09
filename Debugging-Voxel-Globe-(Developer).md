@@ -108,22 +108,17 @@ t = tasks.generate_error_point_cloud.apply(args=(voxel_world_id, threshold, None
 
 It's a little harder to get gdb attached, but there are a number of methods
 
-### Method 1 ###
+### Method 1 - Text gdb only (simplest) ###
 
-1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file
-2. Determine the pid of the target process. Either `os.getpid()` in python, `getpid()` in C/C++, or some other form of inspection. A more complicated approach is to add a python set_trace (See above) just to determine the PID and pause the python before the C++ starts to set a breakpoint.
-3. Start gdbserver in multi mode. This means you can attach to any pid in the container. Run `./just gdbserver`
-4. A file `gdbinit` is auto generated in the base repo directory. This is a list of commands that need to be run when starting gdb. You can use `gdb -e {voxel_globe_repo_dir}/gdbint` if using pure gdb
-5. Connect your favorite gdb debugger to remote gdb, using `localhost:{port#}` printed by the `./just gdbserver` command. (If you are attempting to use a different computer to debug with, you would replace localhost with that computer name running the container [where you ran `./just gdbserver`], but this is most likely NOT your situation)
-6. **Eclipse** example. Start Eclipse (with CDT installed)
-7. Run-> Debug Configuration...
-8. Select `C/C++ Attach to Application`. Yes, this is for local debugging, the gdbinit file will trick it into thinking remote is local.
-3. Create New Launch Configuration and name it
-4. Under Debugger Tab, In the Main sub-tab under `GDB command file` enter `{voxel_globe_repo_dir}/gdbinit`. The gdbinit gets updated by the `./just gdbserver command` every time with the new port number, so you don't have to worry about that
-5. You no longer have to (but can if you want) Go to the source tab and add `{voxel_globe_repo_dir}/external` to get the source files to break correctly. This is also handled by `gdbinit` now
-6. Click Debug. From now on you can just run Launch without having to reconfigure it again.
-7. A PID list should pop up listing all the pids in the container. Select the one you want to debug, and click the OK button
-8. You must be in the debug perspective, and have the console up, in gdb (not gdb-traces), and type the `share` command in. This will cause all shared libraries to be loaded. Now breakpoints and debugging should work as normal
+1. Run `just gdb`. This will start gdb inside the docker in tui mode
+2. Select the process to attach to
+3. Debug!
+
+**Note**: When debugging celery, knowing which process to attach to can be a problem. The easiest solution to this is to add the following to your `local_vip.env` file
+
+```
+export VIP_NUMBER_CORES=1
+```
 
 ### Method 2 ###
 
@@ -134,7 +129,15 @@ Unlike Method 1, gdbserver is run against a specific pid. Method 1 should be sup
 3. Start gdbserver in normal attach mode. Run `./just gdbserver2` After selecting the container you want to run gdbserver in, a list of pids running in that container will be displayed. Enter the number for the pid you want to attach to
 4. A file `gdbinit` is auto generated in the base repo directory. This is a list of commands that need to be run when starting gdb. You can use `gdb -e {voxel_globe_repo_dir}/gdbint` if using pure gdb
 5. Connect your favorite gdb debugger to remote gdb, using `localhost:{port#}` printed by the `./just gdbserver2` command.
-6. **Eclipse** example. Start Eclipse (with CDT installed)
+
+#### VS Code Example ####
+
+1. Start VS Code (with cpp tools installed)
+2. Load up 
+
+#### Eclipse Example ####
+
+6. Start Eclipse (with CDT installed)
 7. Run-> Debug Configuration...
 8. Select `C/C++ Remote Application`
 3. Create New Launch Configuration and name it
@@ -164,13 +167,6 @@ Less Preferred
 
 2. Run `./just vxl restart celery`
 3. User either [Method 1](#method-1) or [Method 2](#method-2) to connect to gdb server
-
-### Method 4 ###
-
-1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file, or else you won't have `vxl_src`
-2. Run `just gdb`. This will start gdb inside the docker in tui mode
-3. Select the process to attach to
-4. Debug!
 
 ### Visual Studios 2015 Method ###
 
