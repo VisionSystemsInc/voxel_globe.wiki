@@ -121,7 +121,7 @@ It's a little harder to get gdb attached, but there are a number of methods
 
 1. In your `local_vip.env` set `VIP_VXL_BUILD_TYPE` to `Debug` or `RelWithDebInfo` and build vxl (`just vxl`). Also make sure `export VIP_GDB=1` is set and restart celery/notebook
 2. (Optional) Set your [breakpoints](https://code.visualstudio.com/docs/editor/debugging#_breakpoints) in vxl
-1. Edit your `.vscode/launch.json` file to include the following configuration (Don't forget to substitute `{__CONTAINER_NAME__}`). I suggest making a new configuration and naming it differently for each container name
+1. Edit your `.vscode/launch.json` file to include the following configuration (Don't forget to substitute `{\_\_CONTAINER_NAME\_\_}`). I suggest making a new configuration and naming it differently for each container name
 
 ```json
 {
@@ -204,7 +204,7 @@ It's a little harder to get gdb attached, but there are a number of methods
 Launching is very similar to attaching explained above. The container must already be running. The container is not
 launched, only the process is launched in the container.
 
-1. This time, edit your `launch.json` file to include (don't forget to fill in {__CONTAINER_NAME__}, {__PROGRAM__}, and {__PROGRAM_ARGS__} (comma separated).
+1. This time, edit your `launch.json` file to include (don't forget to fill in {\_\_CONTAINER_NAME\_\_}, {\_\_PROGRAM\_\_}, and {\_\_PROGRAM_ARGS\_\_} (comma separated).
 
 ```json
 {
