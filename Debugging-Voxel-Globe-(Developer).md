@@ -108,7 +108,7 @@ t = tasks.generate_error_point_cloud.apply(args=(voxel_world_id, threshold, None
 
 It's a little harder to get gdb attached, but there are a number of methods
 
-### Method 1 - Visual Studio Code ###
+### Method 1 - Visual Studio Code via gdb (best) ###
 
 #### Initial setup
 
@@ -317,20 +317,13 @@ And add a breakpoint in `bocl_info_process.cxx`
 export VIP_NUMBER_CORES=1
 ```
 
-### Method 2 ###
-
-Unlike Method 1, gdbserver is run against a specific pid. Method 1 should be superior, but just in case
+### Method 3 (gdbserver) ###
 
 1. Add `export VIP_GDBSERVER=1` to your `local_vip.env` file
-2. Determine the pid of the target process. (See [Method 1](#method-1))
+2. Determine the pid of the target process.
 3. Start gdbserver in normal attach mode. Run `./just gdbserver2` After selecting the container you want to run gdbserver in, a list of pids running in that container will be displayed. Enter the number for the pid you want to attach to
 4. A file `gdbinit` is auto generated in the base repo directory. This is a list of commands that need to be run when starting gdb. You can use `gdb -e {voxel_globe_repo_dir}/gdbint` if using pure gdb
 5. Connect your favorite gdb debugger to remote gdb, using `localhost:{port#}` printed by the `./just gdbserver2` command.
-
-#### VS Code Example ####
-
-1. Start VS Code (with cpp tools installed)
-2. Load up 
 
 #### Eclipse Example ####
 
@@ -364,54 +357,6 @@ Less Preferred
 
 2. Run `./just vxl restart celery`
 3. User either [Method 1](#method-1) or [Method 2](#method-2) to connect to gdb server
-
-### Visual Studios 2015 Method ###
-
-Based off of [this](https://blogs.msdn.microsoft.com/vcblog/2015/04/29/debug-c-code-on-linux-from-visual-studio/)
-
-While [Method 4](#method-4) will work in Windows, you will be limited to using just gdb in tui mode, not the ideal debugger. Visual Studios 2015 has a [plugin](https://blogs.msdn.microsoft.com/vcblog/2015/04/29/debug-c-code-on-linux-from-visual-studio/) that allows debugging over ssh.
-
-#### Install Android Plugin
-
-1.  Install Visual Studio 2015 (I only tested Professional edition)
-    - If it is already installed, go to Control Panel, Select "Programs and Features", scroll down to "Microsoft Visual Studio 2015", right click and choose Change. Adter the window pops up and scans, choose Modify
-1. Under "Cross Platform Mobile Development" turn on "Visual C++ Android Development"
-1. Continue install, restart, whatever is required.
-1. Install [putty, plink, puttygen, and pscp](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)
-
-#### Create shared key
-
-1. `./just start` to start celery/notebook
-1. `./just ssh-keygen`, and then choose the celery container to generate ssh keys
-
-    ```
-$ just ssh-keygen
-1)  vip-celery-0  (32770)
-2)  vip-notebook  (32771)
-    ```
-
-1. Now a gdb_rsa key will appear in the root repo directory
-1. Convert the rsa key to putty format using puttygen, for example `puttygen gdb_rsa` and click "Save Private Key" and save ppk file, say `gdb_rsa.ppk`
-1. Start putty, enter "localhost" for the "Host Name", and the number in parentheses when you ran `just ssh-keygen`, for example for vip-celery-0, the port number would be 32770. (It can be different every time you run VoxelGlobe)
-    - Click the [+] next to SSH on the categories on the left, select "Auth" and in the "Private key file for authorization" choose get gen_rsa key generated above
-    - Alternatively from command prompt, `putty localhost -P {{port number}} -l root -i gdb_rsa.ppk`
-1. Say yes to the fingerprint
-
-#### Create a new project for ssh debugging
-
-Based off of [this](https://msdn.microsoft.com/en-us/library/txcwa2xx.aspx)
-
-1. New Project
-1. Visual C++, Makefile project
-1. Next
-1. Enter the following Build command - `"C:\Program Files\Git\usr\bin\bash.exe" d:\vip\just vxl`
-- Rebuild command - `"C:\Program Files\Git\usr\bin\bash.exe" d:\vip\just vxl-cmake vxl`
-1. Next
-1. Check "Same as debug configuration" on, Next
-
-### Native Debugger using VS Code
-
-**Todo...**
 
 # Printf debugging #
 
