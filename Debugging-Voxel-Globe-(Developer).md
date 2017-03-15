@@ -108,7 +108,20 @@ t = tasks.generate_error_point_cloud.apply(args=(voxel_world_id, threshold, None
 
 It's a little harder to get gdb attached, but there are a number of methods
 
-### Method 1 - Text gdb only (simplest) ###
+### Method 1 - Visual Studio Code ###
+
+#### Initial setup
+
+1. Download and install [Visual Studio Code](https://code.visualstudio.com/docs/setup/setup-overview#_cross-platform)
+2. Start VS Code
+3. Go to extensions, and type in `cpptools`, and make sure you select the <img src="https://ms-vscode.gallerycdn.vsassets.io/extensions/ms-vscode/cpptools/0.10.3/1489087078861/Microsoft.VisualStudio.Services.Icons.Default" width="20" height="20" /> Microsoft plugin and install.
+4. File -> Open Folder, and select the voxel_globe directory
+
+#### Attaching to celery/notebook
+
+1. 
+
+### Method 2 - Text gdb only (simplest) ###
 
 1. Run `just gdb`. This will start gdb inside the docker in tui mode
 2. Select the process to attach to
