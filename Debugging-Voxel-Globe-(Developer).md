@@ -313,10 +313,10 @@ This is seen when you don't have ptrace permissions. Try adding `export VIP_GDB=
 
 2. I can't (or am afraid that I can't) attach fast enough. Between the time I figure out what pid to attach to and I attach the debugger the code I want to debug will already have executed.
 
--For Notebook, you can just attach before running the commands of interest
--For Celery, you can set `VIP_NUMBER_CORES=1` and then you know which worker pid to attach to before running a task
--For Celery, you can also set `VIP_CSTOP_ON_START=".*"` or some other regular expression that  matched the task name to cause the python process to SIGSTOP on start of the task. This gives you all the time you need to attach and then continue from the debugger
--The last method provided is [Method 4](#method-4) for a how to change the C/C++ code and recompile so that when it gets to a specific part of the code, it will stop for you. This is the least user friendly way, but kept for completeness 
+- For Notebook, you can just attach before running the commands of interest
+- For Celery, you can set `VIP_NUMBER_CORES=1` and then you know which worker pid to attach to before running a task
+- For Celery, you can also set `VIP_CSTOP_ON_START=".*"` or some other regular expression that  matched the task name to cause the python process to SIGSTOP on start of the task. This gives you all the time you need to attach and then continue from the debugger
+- The last method provided is [Method 4](#method-4) for a how to change the C/C++ code and recompile so that when it gets to a specific part of the code, it will stop for you. This is the least user friendly way, but kept for completeness 
 
 ### Method 2 - Text gdb only (simplest) ###
 
