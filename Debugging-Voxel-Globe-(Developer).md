@@ -136,7 +136,7 @@ It's a little harder to get gdb attached, but there are a number of methods
         "pipeArgs": [
             "exec", 
             "-i", 
-            "{__CONTAINER_NAME__}", 
+            {__CONTAINER_NAME__},
             "sh",
             "-c"
         ],
@@ -218,7 +218,7 @@ launched, only the process is launched in the container.
         "pipeArgs": [
             "exec", 
             "-i", 
-            "{__CONTAINER_NAME__}", 
+            {__CONTAINER_NAME__},
             "sh",
             "-c"
         ],
@@ -288,14 +288,14 @@ launched, only the process is launched in the container.
 
 #### Example
 
-Start a notebook with (attach)
+Start a notebook and use the `attach` method
 
 ```
 import boxm2_adaptor as b
 b.ocl_info()
 ```
 
-or `launch` with `args` 
+or the `launch` method with `args` 
 
 ```
 "args": [
@@ -303,7 +303,20 @@ or `launch` with `args`
 ]
 ```
 
-And add a breakpoint in `bocl_info_process.cxx`
+And add a breakpoint in `bocl_info_process.cxx` and run.
+
+#### Troubleshooting
+
+1. I get `ERROR: Unable to start debugging. Unexpected GDB output from command "-exec-run". During startup program exited normally.` or `Unable to start debugging. Attaching to process 108 with GDB failed because of insufficient privileges with error message 'ptrace: Operation not permitted.'.` every time I try to launch/attach, and the program just runs.
+
+This is seen when you don't have ptrace permissions. Try adding `export VIP_GDB=1` do your `local_vip.env`
+
+2. I can't (or am afraid that I can't) attach fast enough. Between the time I figure out what pid to attach to and I attach the debugger the code I want to debug will already have executed.
+
+-For Notebook, you can just attach before running the commands of interest
+-For Celery, you can set `VIP_NUMBER_CORES=1` and then you know which worker pid to attach to before running a task
+-For Celery, you can also set `VIP_CSTOP_ON_START=".*"` or some other regular expression that  matched the task name to cause the python process to SIGSTOP on start of the task. This gives you all the time you need to attach and then continue from the debugger
+-The last method provided is [Method 4](#method-4) for a how to change the C/C++ code and recompile so that when it gets to a specific part of the code, it will stop for you. This is the least user friendly way, but kept for completeness 
 
 ### Method 2 - Text gdb only (simplest) ###
 
@@ -337,7 +350,7 @@ export VIP_NUMBER_CORES=1
 5. You no longer have to (but can if you want) Go to the source tab and add `{voxel_globe_repo_dir}/external` to get the source files to break correctly. This is also handled by `gdbinit` now
 6. Click Debug. From now on you can just run Launch. You will only have to reconfigure it every time the port number changes (or you switch which container you are debugging, since it will be a different port number)
 
-### Method 3 ###
+### Method 4 ###
 
 Less Preferred
 
@@ -356,7 +369,7 @@ Less Preferred
         raise(SIGSTOP); // Where you want the debugger to attach
 
 2. Run `./just vxl restart celery`
-3. User either [Method 1](#method-1) or [Method 2](#method-2) to connect to gdb server
+3. User either [Method 1](#method-1), [Method 2](#method-2) [Method 3](#method-3) to connect
 
 # Printf debugging #
 
