@@ -194,9 +194,18 @@ It's a little harder to get gdb attached, but there are a number of methods
 }
 ```
 
-1. Blah <img src="https://raw.githubusercontent.com/Microsoft/vscode/master/src/vs/workbench/parts/debug/browser/media/debug.svg" />
+4. Make sure `export VIP_GDB=1` is set in your `local_vip.env` file, and restart celery/notebook
+1. Start/Run your process in celery/notebook
+1. Run Launch configuration in VS Code
+1. Choose the pid inside the container to attach to
+1. Debug like it's 1999!
 
 #### Launching a program 
+
+Launching is very similar to attaching explained above. The container must already be running. The container is not
+launched, only the process is launched in the container.
+
+1. This time, edit your `launch.json` file to include (don't forget to fill in {container name}, {program}, and {program args}
 
 ```json
 {
@@ -210,7 +219,7 @@ It's a little harder to get gdb attached, but there are a number of methods
         "pipeArgs": [
             "exec", 
             "-i", 
-            "vip-notebook", 
+            "{container name}", 
             "sh",
             "-c"
         ],
@@ -221,17 +230,41 @@ It's a little harder to get gdb attached, but there are a number of methods
             "/vxl_src": "${workspaceRoot}/external/vxl_src"
     },
     "args": [
-        "/opt/vip/wrap", "python", "-c", "import boxm2_adaptor as b; b.ocl_info()"
+        "/opt/vip/wrap", {program}, {comma separated program args}
         ],
     "stopAtEntry": false,
     "cwd": "/opt/vip",
     "environment": [],
     "externalConsole": true,
     "linux": {
-        "MIMode": "gdb"
+        "MIMode": "gdb",
+        "setupCommands": [
+            {
+                "description": "Enable pretty-printing for gdb",
+                "text": "-enable-pretty-printing",
+                "ignoreFailures": true
+            },
+            {
+                "description": "Auto load symbols when loading an .so file",
+                "text": "set auto-solib-add",
+                "ignoreFailures": false
+            }
+        ]
     },
     "osx": {
-        "MIMode": "lldb"
+        "MIMode": "gdb",
+        "setupCommands": [
+            {
+                "description": "Enable pretty-printing for gdb",
+                "text": "-enable-pretty-printing",
+                "ignoreFailures": true
+            },
+            {
+                "description": "Auto load symbols when loading an .so file",
+                "text": "set auto-solib-add",
+                "ignoreFailures": false
+            }
+        ]
     },
     "windows": {
         "MIMode": "gdb",
@@ -250,6 +283,28 @@ It's a little harder to get gdb attached, but there are a number of methods
     }
 }
 ```
+
+2. Run Launch configuration
+2. Debug
+
+#### Example
+
+Start a notebook with (attach)
+
+```
+import boxm2_adaptor as b
+b.ocl_info()
+```
+
+or `launch` with `args` 
+
+```
+"args": [
+  "/opt/vip/wrap", "python", "-c", "import boxm2_adaptor as b; b.ocl_info()"
+]
+```
+
+And add a breakpoint in `bocl_info_process.cxx`
 
 ### Method 2 - Text gdb only (simplest) ###
 
