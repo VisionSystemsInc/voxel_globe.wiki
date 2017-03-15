@@ -119,8 +119,8 @@ It's a little harder to get gdb attached, but there are a number of methods
 
 #### Attaching to process in celery/notebook
 
-1. In your `local_vip.env` set `VIP_VXL_BUILD_TYPE` to `Debug` or `RelWithDebInfo` and build vxl (`just vxl`)
-1. (Optional) Set your breakpoints in vxl
+1. In your `local_vip.env` set `VIP_VXL_BUILD_TYPE` to `Debug` or `RelWithDebInfo` and build vxl (`just vxl`). Also make sure `export VIP_GDB=1` is set and restart celery/notebook
+2. (Optional) Set your [breakpoints](https://code.visualstudio.com/docs/editor/debugging#_breakpoints) in vxl
 1. Edit your `.vscode/launch.json` file to include the following configuration (Don't forget to substitute `{container name}`). I suggest making a new configuration and naming it differently for each container name
 
 ```json
@@ -194,9 +194,8 @@ It's a little harder to get gdb attached, but there are a number of methods
 }
 ```
 
-4. Make sure `export VIP_GDB=1` is set in your `local_vip.env` file, and restart celery/notebook
-1. Start/Run your process in celery/notebook
-1. Run Launch configuration in VS Code
+4. Start/Run your process in celery/notebook
+1. Goto debug and run the attach configuration in VS Code
 1. Choose the pid inside the container to attach to
 1. Debug like it's 1999!
 
@@ -284,7 +283,7 @@ launched, only the process is launched in the container.
 }
 ```
 
-2. Run Launch configuration
+2. Goto debug and run launch configuration
 2. Debug
 
 #### Example
