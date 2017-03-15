@@ -369,7 +369,7 @@ Less Preferred
         raise(SIGSTOP); // Where you want the debugger to attach
 
 2. Run `./just vxl restart celery`
-3. User either [Method 1](#method-1), [Method 2](#method-2) [Method 3](#method-3) to connect
+3. User either [Method 1](#method-1---visual-studio-code-via-gdb-best), [Method 2](#method-2---text-gdb-only-simplest) [Method 3](#method-3-gdbserver) to connect
 
 # Printf debugging #
 
