@@ -114,12 +114,142 @@ It's a little harder to get gdb attached, but there are a number of methods
 
 1. Download and install [Visual Studio Code](https://code.visualstudio.com/docs/setup/setup-overview#_cross-platform)
 2. Start VS Code
-3. Go to extensions, and type in `cpptools`, and make sure you select the <img src="https://ms-vscode.gallerycdn.vsassets.io/extensions/ms-vscode/cpptools/0.10.3/1489087078861/Microsoft.VisualStudio.Services.Icons.Default" width="20" height="20" /> Microsoft plugin and install.
+3. Go to <img src="https://code.visualstudio.com/images/extension-gallery_extensions-view-icon.png" width="30" height="30"> extensions, and type in `cpptools`, and make sure you select the <img src="https://ms-vscode.gallerycdn.vsassets.io/extensions/ms-vscode/cpptools/0.10.3/1489087078861/Microsoft.VisualStudio.Services.Icons.Default" width="30" height="30" /> Microsoft plugin and install.
 4. File -> Open Folder, and select the voxel_globe directory
 
-#### Attaching to celery/notebook
+#### Attaching to process in celery/notebook
 
-1. 
+1. In your `local_vip.env` set `VIP_VXL_BUILD_TYPE` to `Debug` or `RelWithDebInfo` and build vxl (`just vxl`)
+1. (Optional) Set your breakpoints in vxl
+1. Edit your `.vscode/launch.json` file to include the following configuration (Don't forget to substitute `{container name}`). I suggest making a new configuration and naming it differently for each container name
+
+```json
+{
+    "name": "C++ Attach",
+    "type": "cppdbg",
+    "request": "attach",
+    "program": "/usr/bin/python",
+    "processId": "${command:pickRemoteProcess}",
+    "pipeTransport": {
+        "pipeCwd": "${workspaceRoot}",
+        "pipeProgram": "docker",
+        "pipeArgs": [
+            "exec", 
+            "-i", 
+            "{container name}", 
+            "sh",
+            "-c"
+        ],
+        "debuggerPath": "/usr/bin/gdb"
+    },
+    "sourceFileMap": {
+            "/opt/vip":"${workspaceRoot}",
+            "/vxl_src": "${workspaceRoot}/external/vxl_src"
+    },
+    "linux": {
+        "MIMode": "gdb",
+        "setupCommands": [
+            {
+                "description": "Enable pretty-printing for gdb",
+                "text": "-enable-pretty-printing",
+                "ignoreFailures": true
+            },
+            {
+                "description": "Auto load symbols when loading an .so file",
+                "text": "set auto-solib-add",
+                "ignoreFailures": false
+            }
+        ]
+    },
+    "osx": {
+        "MIMode": "gdb",
+        "setupCommands": [
+            {
+                "description": "Enable pretty-printing for gdb",
+                "text": "-enable-pretty-printing",
+                "ignoreFailures": true
+            },
+            {
+                "description": "Auto load symbols when loading an .so file",
+                "text": "set auto-solib-add",
+                "ignoreFailures": false
+            }
+        ]
+    },
+    "windows": {
+        "MIMode": "gdb",
+        "setupCommands": [
+            {
+                "description": "Enable pretty-printing for gdb",
+                "text": "-enable-pretty-printing",
+                "ignoreFailures": true
+            },
+            {
+                "description": "Auto load symbols when loading an .so file",
+                "text": "set auto-solib-add",
+                "ignoreFailures": false
+            }
+        ]
+    }
+}
+```
+
+1. Blah <img src="https://raw.githubusercontent.com/Microsoft/vscode/master/src/vs/workbench/parts/debug/browser/media/debug.svg" />
+
+#### Launching a program 
+
+```json
+{
+    "name": "C++ Launch",
+    "type": "cppdbg",
+    "request": "launch",
+    "program": "/bin/bash",
+    "pipeTransport": {
+        "pipeCwd": "${workspaceRoot}",
+        "pipeProgram": "docker",
+        "pipeArgs": [
+            "exec", 
+            "-i", 
+            "vip-notebook", 
+            "sh",
+            "-c"
+        ],
+        "debuggerPath": "/usr/bin/gdb"
+    },
+    "sourceFileMap": {
+            "/opt/vip": "${workspaceRoot}",
+            "/vxl_src": "${workspaceRoot}/external/vxl_src"
+    },
+    "args": [
+        "/opt/vip/wrap", "python", "-c", "import boxm2_adaptor as b; b.ocl_info()"
+        ],
+    "stopAtEntry": false,
+    "cwd": "/opt/vip",
+    "environment": [],
+    "externalConsole": true,
+    "linux": {
+        "MIMode": "gdb"
+    },
+    "osx": {
+        "MIMode": "lldb"
+    },
+    "windows": {
+        "MIMode": "gdb",
+        "setupCommands": [
+            {
+                "description": "Enable pretty-printing for gdb",
+                "text": "-enable-pretty-printing",
+                "ignoreFailures": true
+            },
+            {
+                "description": "Auto load symbols when loading an .so file",
+                "text": "set auto-solib-add",
+                "ignoreFailures": false
+            }
+        ]
+    }
+}
+```
 
 ### Method 2 - Text gdb only (simplest) ###
 
