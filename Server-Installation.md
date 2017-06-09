@@ -109,6 +109,7 @@ Linux, Windows, and Mac are supported for running the VoxelGlobe Server. Many of
 1. [Nvidia-Docker](https://github.com/NVIDIA/nvidia-docker#quick-start)
     - Make sure Docker is installed and running before attempting this, and that the nvidia drivers are loaded by testing them as mentioned above.
     - On Fedora/RHEL/CentOS, run `systemctl enable nvidia-docker` to enable nvidia-docker on boot
+    - You must test `nvidia-docker` at least once before using `just`.  For example: `nvidia-docker run andyneff/nvidia-minimal`
 1. [Git-LFS](https://github.com/github/git-lfs/wiki/Installation)
     1. Install git-lfs
         - For Debian operating systems (Ubuntu, Mint, etc...) run
